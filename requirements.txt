@@ -1,0 +1,2 @@
+-r experiments/compiler/requirements.txt
+qiskit==2.3.0

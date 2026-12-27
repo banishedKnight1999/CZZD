@@ -3,7 +3,7 @@
 Uses elementary finite-field helpers from certify.py, but evaluates the marker
 by its original trace, interpolates in the input coordinate at full degree,
 and forms the original 75 by 75 Sylvester determinant. No quotient algebra or
-cubic elimination is needed on this verification path. See README.md.
+cubic elimination is needed on this verification path.
 """
 import json
 import certify as field

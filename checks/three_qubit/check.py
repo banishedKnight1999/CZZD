@@ -1,4 +1,4 @@
-"""Recompute the main simulation comparisons in Section 7.2 from archived averages."""
+"""Recompute the main simulation comparisons in Section 7.2 from local ions.csv and atoms.csv."""
 import csv
 from statistics import median
 from pathlib import Path

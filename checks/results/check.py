@@ -1,4 +1,8 @@
-"""Check the v8.4 results using archived values and the original v8.2 row order."""
+"""Check local benchmark exports using the original v8.2 row order.
+
+Place atom_drives.csv, timing.csv, three_qubit.csv, four_qubit.csv and
+v8_2.json alongside this script before running it.
+"""
 import csv
 import json
 import math
