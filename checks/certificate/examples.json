@@ -1,0 +1,230 @@
+[
+  {
+    "target": "identity",
+    "precision": 1,
+    "denominator_bits": 1793,
+    "signs": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "balanced signs",
+    "precision": 1,
+    "denominator_bits": 1793,
+    "signs": [
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "Had4 tensor spin",
+    "precision": 1,
+    "denominator_bits": 1784,
+    "signs": [
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "dense non-dyadic",
+    "precision": 1,
+    "denominator_bits": 1784,
+    "signs": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "identity",
+    "precision": 32,
+    "denominator_bits": 2784,
+    "signs": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "balanced signs",
+    "precision": 32,
+    "denominator_bits": 2785,
+    "signs": [
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "Had4 tensor spin",
+    "precision": 32,
+    "denominator_bits": 2776,
+    "signs": [
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "dense non-dyadic",
+    "precision": 32,
+    "denominator_bits": 2776,
+    "signs": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "identity",
+    "precision": 128,
+    "denominator_bits": 5856,
+    "signs": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "balanced signs",
+    "precision": 128,
+    "denominator_bits": 5856,
+    "signs": [
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "Had4 tensor spin",
+    "precision": 128,
+    "denominator_bits": 5848,
+    "signs": [
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  },
+  {
+    "target": "dense non-dyadic",
+    "precision": 128,
+    "denominator_bits": 5848,
+    "signs": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "unitary": true,
+    "determinant_one": true,
+    "checked_both_residues": true,
+    "within_proxy_tolerance": true
+  }
+]
