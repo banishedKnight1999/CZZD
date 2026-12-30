@@ -114,7 +114,6 @@ theorem joint_complex {Z : M4} (hs : Zᵀ = Z) (hu : Un Z) :
       rw [mul_diagonal] at h
       simpa [O,d,Matrix.mul_apply,im] using h
 
-
 structure Rotation4 (Q : M4) : Prop where
   un : Un Q
   real : Qᴴ = Qᵀ
@@ -198,7 +197,6 @@ theorem signed_root (f : Fin 4 → ℂ) (hu : Un (diagonal f)) (hd : (diagonal f
     rw [← Matrix.mul_assoc,Matrix.mul_assoc D (signDiag D.det) D,eq,← Matrix.mul_assoc,
       Matrix.mul_assoc (D*D),ht,Matrix.mul_one,h₂]
 
-
 theorem trans_un {U : M4} (hu : Un U) : Un Uᵀ := by
   have h := congrArg Matrix.transpose hu.right
   rw [transpose_mul,transpose_one] at h
@@ -251,7 +249,6 @@ theorem real_cartan (W : M4) (hu : Un W) (hd : W.det = 1) :
   · change W = W * O * Dᴴ * D * Oᵀ
     rw [Matrix.mul_assoc (W * O) Dᴴ D,hDD,Matrix.mul_one,
       Matrix.mul_assoc,← ho.real,ho.un.right,Matrix.mul_one]
-
 
 /-! A four-step proof of the reflection representation. A step may skip
 a column that is already fixed. This also handles the identity. -/
@@ -357,7 +354,6 @@ theorem mirrors_induction (P : R4 → Prop) (hi : P 1)
     have hp := hs w hw _ (ih _ he fun k hk => h k (lt_of_lt_of_le hk hle))
     rwa [← Matrix.mul_assoc,mirror_square hw,Matrix.one_mul] at hp
 
-
 open SU8.Word
 abbrev Pair := Matrix P P ℂ
 abbrev Single := Matrix B B ℂ
@@ -454,7 +450,6 @@ theorem mirror_local {w : Rv} (hw : unitVec w) :
       swap,Complex.star_def] <;>
     first | ring1 | linear_combination hw | linear_combination -hw
 
-
 def IsLocal (X : Pair) := ∃ A B' : Single, A ∈ SU B ∧ B' ∈ SU B ∧ X = A ⊗ₖ B'
 
 theorem local_det {X : Pair} (h : IsLocal X) : X.det = 1 := by
@@ -512,7 +507,6 @@ theorem shadow {O : M4} (h : Rotation4 O) :
   ext i j
   exact Complex.ofReal_injective (congrArg (fun M : M4 => M i j) he)
 
-
 def toBell (U : Pair) : M4 := magicᴴ * U * magic
 def toPair (W : M4) : Pair := magic * W * magicᴴ
 
@@ -560,7 +554,6 @@ theorem lift_rotation {O : M4} (h : Rotation4 O) : IsLocal (toPair O) := by
   · have bad := congrArg Matrix.det (eq _ he)
     rw [pair_det,h.det,det_mul,local_det hx,swap_det] at bad
     norm_num at bad
-
 
 def signs (x y z : S1) : Fin 4 → ℂ :=
   ![conj x.val * conj y.val * conj z.val, conj x.val * y.val * z.val,
@@ -619,7 +612,6 @@ theorem signed_circles (d : Fin 4 → ℂ)
   · exact h2.symm
   · exact h3
 
-
 def pauliX : Single := !![0,1;1,0]
 def pauliY : Single := !![0,-Complex.I;Complex.I,0]
 def pauliZ : Single := !![1,0;0,-1]
@@ -673,7 +665,6 @@ theorem central_exact (x y z : S1) :
   rw [he,pair_mul,pair_mul,spin_interaction _ _ _ pauli_frame.1,
     spin_interaction _ _ _ pauli_frame.2.1,spin_interaction _ _ _ pauli_frame.2.2,central]
 
-/-- Signed Cartan decomposition (7.2) on actual two-qubit matrices. -/
 theorem signed_cartan (U : Pair) (hu : U ∈ SU P) :
     ∃ (L₁ L₂ R₁ R₂ : Single) (x y z : S1),
       L₁ ∈ SU B ∧ L₂ ∈ SU B ∧ R₁ ∈ SU B ∧ R₂ ∈ SU B ∧
@@ -687,9 +678,6 @@ theorem signed_cartan (U : Pair) (hu : U ∈ SU P) :
   refine ⟨a,b,c,e,x,y,z,ha,hb,hc,hf,?_⟩
   rw [← pair_bell U,he,pair_mul,pair_mul,hL,hR,central_exact]
 
-
-/-- Congruence step from (7.5) with the inverse Cartan diagonal to (7.7).
-The additional symmetry of the second local factor is needed only later. -/
 theorem symmetric_pair {D B' L R Q₀ Q₁ J : Pair}
     (hD : Un D) (hs : Dᵀ = D) (hl : Un L)
     (hb : Dᴴ * B' * D = B'ᵀ) (hq : Q₁ = L * D * R * Q₀)

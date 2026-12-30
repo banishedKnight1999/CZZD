@@ -1,6 +1,5 @@
 import SU8.SectorLayer
 
-/-! # The negative branch in (7.15)–(7.17) -/
 open Matrix SU8.Fiber SU8.Word SU8.Reconstruct SU8.CenterBridge
 open scoped ComplexConjugate Kronecker
 noncomputable section

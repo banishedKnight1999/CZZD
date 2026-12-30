@@ -11,7 +11,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Data.Real.Sqrt
 
 /-! Actual three-wire words. The native slice has unconstrained spectator
-frames. The compensated slice has the sphere factors of (10.2).
+frames. The compensated slice has the sphere factors of Section 2.
 All equations are matrix equalities, with no quotient by global phase. -/
 open Matrix SU8.Word
 open scoped Kronecker ComplexConjugate
@@ -103,7 +103,6 @@ theorem shrink_eq (q : Full) :
   fin_cases i <;> fin_cases j <;>
     simp [frame,spin,rotZ,full,shrink,pick,Complex.star_def,diagonal_mul,
       ← mul_assoc, ← show z = argument q.val.1 from rfl, he,hf,h,hc]
-
 
 /-- Incoming phase at position i. The next unrestricted frame absorbs the
 last phase; subsequent real rotations are untouched. -/
@@ -271,7 +270,6 @@ def widen (g : QIS63) : Native where
   p13 := g.p13
   p23 := g.p23
 
-
 def first (g : Native) (i : ℕ) : SpinData :=
   if i=0 then packet g.in1 else if i=8 then packet (advance (rotY g.outY) g.outZ)
   else if i=3 ∨ i=5 then spinG else spinId
@@ -376,7 +374,6 @@ theorem step_edges (g : Native) (i : ℕ) :
   simp only [interactions,word_append,word_one]
   exact join (edge_comm _ _ _ _ _) (join (step13 g i) (step12 g i))
 
-
 def slice (g : Native) (comp : Bool) (i : ℕ) :=
   interactions g comp i ++ [localLetter g i]
 
@@ -418,7 +415,6 @@ theorem decode_special (x : QIS63) :
     (decode x)ᴴ * decode x = 1 ∧ (decode x).det = 1 := by
   unfold decode
   exact word_identities (program (widen x) true 8)
-
 
 /-! Compactness of the *specific* restricted word image. No regularity of
 the axis choice, root choice, or phase-normalization algorithm is needed. -/
@@ -522,7 +518,6 @@ theorem continuous_local (i : ℕ) :
     · simp only [third,wire,dif_neg h,unpack,widen,layout,rotY]
       split_ifs <;> fun_prop
 
-
 theorem continuous_interactions (i : ℕ) :
     Continuous (fun u => word (interactions (unpack u) true i)) := by
   simp only [interactions,word_append,word_one]
@@ -574,7 +569,6 @@ theorem exact_of_closure {W : Gate} (h : W ∈ closure (Set.range execute)) :
     rintro _ ⟨g,rfl⟩
     exact ⟨normalize g,(exact_encode g).symm⟩
   exact (closure_minimal hs compact_image.isClosed) h
-
 
 /-! Working in the computational order B × (B × B), avoid any implicit
 permutation of the four spectator sectors. -/
@@ -663,7 +657,6 @@ theorem center_comm (c v : P → ℂ) :
   rw [back,sector_tensor,center,sector_mul,sector_mul]
   simp only [Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one]
 
-
 def flip (z : Circle) : Circle := ⟨conj z.val,by simp [z.property]⟩
 def imaginary : Circle := ⟨Complex.I,Complex.norm_I⟩
 def G : M := spinGate spinG
@@ -709,7 +702,6 @@ theorem center_from_pairs (c : P → ℂ) (p q : Circle)
     front (rotZ imaginary) * center c * front (rotZ quarter) := by
   rw [paired_rot,paired_rot,paired_flip,funext hp,merge_phase]
 
-
 def dual (u x : Circle) :=
   ctrl (rotZ u ⊗ₖ rotZ x) (rotZ (flip u) ⊗ₖ rotZ (flip x))
 
@@ -754,7 +746,6 @@ theorem branch_build {L K R A B' C : M} {u v p x y q : Circle}
     back (L ⊗ₖ A) * dual u x * back (K ⊗ₖ B') * dual v y * back (R ⊗ₖ C) =
     dual p q := by
   simp only [back_ctrl,dual,ctrl_mul,← mul_kronecker_mul,h.plus,h.minus,k.plus,k.minus]
-
 
 theorem center_layers {L K R EL ER : D} {u v x y p q a b : Circle} {c : P → ℂ}
     (hl : L * zz2 a = EL * L) (hr : zz2 b * R = R * ER)
@@ -813,7 +804,6 @@ theorem center_template (g : Native) :
   simp only [middleChunk,slice,word_append,word_one,local_split,h₄,h₅,hG₃,hG₅,
     hI,front_one,Matrix.one_mul,back_front G (spectators g 3),Matrix.mul_assoc]
 
-
 /-- Local witness data for the two three-layer constructions. The interfaces
 Jₗ and Jᵣ split the spectator factors at K5 and K3. The first-wire external
 bases UL and UR already include the rotations of the target. -/
@@ -863,7 +853,6 @@ theorem center_assembly {g : Native} {c : P → ℂ} {UL UR : M} {Q0 Q1 Q2 Q3 : 
           back h.JR := by simp only [Matrix.mul_assoc]
     _ = _ := by rw [eq]; simp only [Matrix.mul_assoc]
 
-
 theorem boundary_cancel (c v : P → ℂ) (EL ER : D)
     (hv : Fiber.Un (diagonal v)) (hl : Fiber.Un EL) (hr : Fiber.Un ER) :
     back (diagonal v * ELᴴ) * back EL * center c * back ER *
@@ -912,9 +901,6 @@ theorem exact_of_right_limit {c : P → ℂ} {UL UR : M} {Q0 Q1 Q2 Q3 : D}
   apply compact_image.isClosed.mem_of_tendsto ((hf.tendsto Q2).comp ha)
   exact Filter.Eventually.of_forall fun n => ⟨normalize (g n),reconstruct hp (h n)⟩
 
-
-/-! Construction of both branches of (9.15), including a vanishing entry
-in the upper row. The two basis changes have the same azimuth. -/
 def basis (ξ r : Circle) : M := rotZ ξ * frame (rotY r)
 
 theorem z_adjoint (p : Circle) : (rotZ p)ᴴ = rotZ (flip p) := by
@@ -1006,7 +992,6 @@ theorem euler_pair {a b : ℂ} (h : Fiber.Un (spin a b)) :
   · simpa only [flip,map_mul,Complex.conj_ofReal] using congrArg (starRingEnd ℂ) ha
   · simpa only [flip,map_mul,Complex.conj_ofReal] using congrArg (starRingEnd ℂ) hb
 
-
 theorem branch_exists (ξ r s p : Circle) :
     ∃ u k v : Circle, Branch (basis ξ r) (frame (rotY k)) (basis ξ s)ᴴ u v p := by
   have h : Fiber.Un (spin (rowA r s p) (rowB r s p)) := by
@@ -1028,7 +1013,6 @@ theorem branch_exists (ξ r s p : Circle) :
       simp [rowA,rowB,flip]
     simpa only [Matrix.mul_assoc] using erase _ _ eq
 
-
 /-- Insert the central layers while preserving the two outer triples. -/
 def install (g : Native) (u k v x d y : Circle) : Native :=
   {g with
@@ -1048,7 +1032,6 @@ theorem install_right (g : Native) (u k v x d y : Circle) :
   unfold rightChunk
   apply congrArg word
   rfl
-
 
 /-- Outer triples with coplanar spectator axes, before central synthesis. -/
 structure Triples (g : Native) (UL UR : M)
@@ -1075,7 +1058,6 @@ structure Triples (g : Native) (UL UR : M)
       front UL * ctrl (Q0 * diagonal v * ELᴴ) (Q1 * diagonal v * ELᴴ)
   right : front (rotZ quarter) * back JR * rightChunk g =
       ctrl (ERᴴ * (diagonal v)ᴴ * Q2) (ERᴴ * (diagonal v)ᴴ * Q3) * front UR
-
 
 theorem insert_middle {g : Native} {UL UR : M} {Q0 Q1 Q2 Q3 : D}
     (h : Triples g UL UR Q0 Q1 Q2 Q3) (c : P → ℂ) (p q : Circle) :

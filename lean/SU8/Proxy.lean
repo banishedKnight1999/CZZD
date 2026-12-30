@@ -16,7 +16,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NoncommRing
 
-/-! §5 — congruence-preserving Cayley construction. -/
 open Matrix Finset
 open scoped Matrix ComplexConjugate
 noncomputable section
@@ -30,7 +29,6 @@ set_option maxRecDepth 6000
 set_option maxHeartbeats 900000
 instance prime : Fact (Nat.Prime 1009) := ⟨by decide⟩
 
-/-- The two images of i and the scalar twist in (5.3). -/
 theorem constants :
     (469 : F)^2 = -1 ∧ (192 : F)*247 = 1 ∧ (192 : F)^4 = -1 ∧
     (192 : F)^8 = 1 ∧ (247 : F)^8 = 1 ∧ (192 : F)^432 = 1 ∧
@@ -247,7 +245,6 @@ theorem choose_signs (C : M n) :
     funext i
     rcases v i with a|a <;> simp [a]
 
-
 open scoped Matrix.L2OpNorm ComplexOrder
 
 theorem norm_good {V : M n} (h : good V) : ‖V‖ = 1 := by
@@ -337,7 +334,6 @@ theorem chart_bound {A B : M n} (h : A*B = 1) (d : 1 ≤ ‖A.det‖) : ‖B‖ 
   have bn : 0 < ‖B‖ := norm_pos_iff.mpr (fun b => by simp [b] at h)
   rw [←div_eq_inv_mul,le_div_iff₀ (by positivity),one_mul] at aux
   nlinarith [pow_nonneg (norm_nonneg A) n]
-
 
 /-- Resolvent perturbation, including existence at the perturbed argument. -/
 theorem perturb {A E Y : M n} (h : A*Y = 1) (hy : ‖Y‖ ≤ 256) (he : ‖E‖ < 1/512) :
@@ -464,7 +460,6 @@ theorem correct_error {U P : M n} (u : good U) (p : good P) (d : det U = 1) :
   have c := norm_sub_le_norm_sub_add_norm_sub (correct P) P U
   linarith
 
-
 theorem basis_norm (i j : Fin (n+1)) (z : ℂ) :
     ‖stdBasisMatrix i j z‖ = ‖z‖ := by
   let E : M n := stdBasisMatrix j j 1
@@ -577,8 +572,6 @@ theorem regular_chart (C U D : M n) (hn : n = 7) (u : good U) (d : good D)
   refine (left_contraction d _).trans ((cayley_error g (show (1+D*U+E)*Y=1 by rwa [←z]) w).trans ?_)
   exact mul_le_mul (by linarith) e (norm_nonneg _) (by norm_num)
 
-/-- Analytic part of Proposition 5.1. Rounding goes directly to the chosen
-residue classes. All norms here use the Euclidean operator norm. -/
 theorem proxy_approximation (p : ℕ) (X Y : Mat F n) (R U : M n) (hn : n = 7)
     (u : good U) (du : U.det = 1) (h : ‖R-U‖ ≤ 1 / 2^(p+37)) :
     let C := roundMatrix p X Y R
@@ -608,7 +601,6 @@ theorem proxy_approximation (p : ℕ) (X Y : Mat F n) (R U : M n) (hn : n = 7)
     linarith [show 0 < ((2:ℝ)^p)⁻¹ by positivity]
   change frobenius (V-U) < _
   linarith [frob_op (V-U) hn]
-
 
 section Presentation
 variable {k : Type} [Field k]
@@ -659,8 +651,6 @@ theorem factor_X {A A' Y Y' : Mat k n} (s : k) (a : A*Y=1) (a' : A'*Y'=1) :
     smul_add,smul_sub]
   abel
 
-/-- Formula (5.10) and the single integer denominator after phase correction,
-valid over any field including the two finite-field components. -/
 theorem evaluate_polynomials {s t : k} {D A A' Y Y' W : Mat k n}
     (hs : s ≠ 0) (ds : D*D=1) (a : A*Y=1) (a' : A'*Y'=1)
     (w : (1-(Y'-Y))*W=1) (pt : (lift D W).det*t=1) :
@@ -745,7 +735,6 @@ theorem evaluate_split {s : k} {D V V' : Mat k n} (hs : s ≠ 0) (ds : D*D=1)
   rwa [r,phase_one,mul_one] at p
 
 end Presentation
-
 
 abbrev G := GaussianInt
 abbrev emb := GaussianInt.toComplex
@@ -850,7 +839,6 @@ theorem gaussian_denominator (p : ℕ) (B : Mat G n) :
       conjTranspose_smul,conjTranspose_sub,star_pow,star_ofNat,neg_smul,←smul_neg,neg_sub]
   unfold polyZ
   rw [Zsqrtd.norm_eq_mul_conj,←det_conjTranspose,h]
-
 
 def denomG (p : ℕ) (B : Mat G n) : ℤ := (polyX ((2:G)^(p+54)) B Bᴴ).det.norm
 def numerG (p : ℕ) (s : Fin (n+1) → Bool) (B : Mat G n) :=
@@ -958,7 +946,6 @@ theorem denom_bound (p : ℕ) (X Y : Mat F n) (R U : M n) (s : Fin (n+1) → Boo
   rw [sn]
   exact denominator_budget p
 
-
 theorem minus_dagger (A : Mat G n) :
     minus.mapMatrix Aᴴ = (plus.mapMatrix A)ᵀ := by
   ext i j
@@ -1021,8 +1008,6 @@ theorem numerator_bound {N : Mat G n} {V : M n} {d : ℤ} (hd : 0 < d)
   rw [←GaussianInt.to_real_im] at c
   exact ⟨by exact_mod_cast a,by exact_mod_cast c⟩
 
-
-/-- Regularization with fixed finite certificate inputs (5.3)–(5.4). -/
 theorem rational_proxy (p : ℕ) (X Y : Mat F n) (R U : M n) (hn : n = 7)
     (u : good U) (du : U.det = 1) (h : ‖R-U‖ ≤ 1 / 2^(p+37))
     (xy : Yᵀ*X=1) (dx : X.det=1) (dy : Y.det=1)
@@ -1067,9 +1052,6 @@ theorem nonzero_of_plus {a : G} (h : plus a ≠ 0) : emb a ≠ 0 := by
     rw [←GaussianInt.to_real_im,Complex.zero_im] at i
     exact Zsqrtd.ext (Int.cast_eq_zero.mp r) (Int.cast_eq_zero.mp i)
   exact h (by rw [z,map_zero])
-
-
-
 
 theorem twist (X Y : Mat F n) (hn : n = 7) (xy : Yᵀ*X=1) (dx : X.det=1) (dy : Y.det=1) :
     ((247:F) • Y)ᵀ*((192:F) • X) = 1 ∧

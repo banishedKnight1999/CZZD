@@ -1,7 +1,7 @@
 import SU8.Reconstruct
 
 /-!
-The sphere product in (10.2) as an actual topological parameter space.
+The sphere product in Section 2 as an actual topological parameter space.
 The local coordinates are in order w,x,y,z for the full gate and w,x,y
 for a gate with zero z coordinate. No target, layout table, or global
 phase parameter is passed to the evaluation map.

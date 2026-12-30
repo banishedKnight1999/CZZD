@@ -2,7 +2,7 @@ import SU8.PolarChange
 import SU8.TransferK
 import Mathlib.Data.Matrix.Notation
 
-/-! Appendix C.2, equations for the transfer plane. Use a pair
+/-! equations for the transfer plane. Use a pair
 (V,Vc) to distinguish coefficientwise conjugation from conjugating
 the slope at which a polynomial is evaluated. -/
 open Matrix SU8.PolarPolynomial SU8.TransferK

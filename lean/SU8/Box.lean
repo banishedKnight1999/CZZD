@@ -7,18 +7,13 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 
-/-! # Local certification in the 63-coordinate maximum norm
-
-Formalizes the contraction and rounding arguments in Proposition 13.1.
-The analytic estimates specific to the circuit are kept as explicit hypotheses.
--/
-
+/-! The two coordinates of the basis equation use the trial half-widths as units. -/
 namespace SU8.Box
 open Metric Finset
 open scoped NNReal
 noncomputable section
 
-abbrev V := Fin 63 → ℝ
+abbrev V := Fin 2 → ℝ
 
 /-- Banach's theorem on a finite closed cube, using *separate* row bounds.
 A global maximum of the sum is allowed, even when the maxima of the
@@ -67,30 +62,13 @@ theorem row_contraction (T : V → V) (c : V) (r : ℝ) (hr : 0 < r)
   have hu : f u = u := Subtype.ext hTy
   exact congrArg Subtype.val (hf.fixedPoint_unique' hu hz)
 
-/-- Equation (13.6) forces the same unambiguous nearest integer everywhere
-on the closed box. -/
-theorem rounding_cell (c x : V) (r N : ℝ) (hN : 0 < N)
-    (hx : x ∈ closedBall c r) (t : Fin 63 → ℤ)
-    (ht : ∀ i, |N * c i - t i| + N*r < 1/2) :
-    ∀ i, |N * x i - t i| < 1/2 := by
-  intro i
-  have h := (dist_le_pi_dist x c i).trans (mem_closedBall.mp hx)
-  rw [Real.dist_eq] at h
-  calc
-    _ = |(N*c i-t i) + N*(x i-c i)| := by congr 1; ring
-    _ ≤ |N*c i-t i| + |N*(x i-c i)| := abs_add_le _ _
-    _ ≤ |N*c i-t i| + N*r := by
-      rw [abs_mul, abs_of_pos hN]
-      exact add_le_add_left (mul_le_mul_of_nonneg_left h hN.le) _
-    _ < _ := ht i
-
 /-- Row estimate from the entrywise error of an approximate derivative.
 The matrix L represents I-CJ/(RQ), while w is the entrywise error radius
 after left multiplication by C/R. -/
 theorem derivative_rows (D : V →L[ℝ] ℝ) (L B : V) (w : ℝ)
     (rep : ∀ v, D v = ∑ j, B j * v j)
     (err : ∀ j, |B j - L j| ≤ w) :
-    ‖D‖ ≤ ∑ j, |L j| + 63*w := by
+    ‖D‖ ≤ ∑ j, |L j| + 2*w := by
   have hw : 0 ≤ w := (abs_nonneg _).trans (err 0)
   apply ContinuousLinearMap.opNorm_le_bound D (by positivity)
   intro v
@@ -126,7 +104,7 @@ theorem precondition_entry (P actual approx : V) (d δ : ℝ)
   exact mul_le_mul_of_nonneg_left (err k) (abs_nonneg _)
 
 /-- Mean-value step for one scalar component on the full box. -/
-theorem row_lipschitz (T : V → V) (c : V) (r : ℝ) (i : Fin 63)
+theorem row_lipschitz (T : V → V) (c : V) (r : ℝ) (i : Fin 2)
     (D : V → V →L[ℝ] ℝ) (b : ℝ)
     (hd : ∀ x ∈ closedBall c r, HasFDerivAt (fun u => T u i) (D x) x)
     (hb : ∀ x ∈ closedBall c r, ‖D x‖ ≤ b)
@@ -136,17 +114,7 @@ theorem row_lipschitz (T : V → V) (c : V) (r : ℝ) (i : Fin 63)
   exact (convex_closedBall c r).norm_image_sub_le_of_norm_hasFDerivWithin_le
     (fun z hz => (hd z hz).hasFDerivWithinAt) hb hy hx
 
-/-- The integer ceiling margin (13.5). Q≥128 is already sufficient. -/
-theorem prefix_margin (Q : ℝ) (hq : 128 ≤ Q) :
-    (2*(2*540+1092+540*1092/Q)+1)/Q < 16384/Q := by
-  have h : 0 < Q := by linarith
-  have h' : 540 * 1092 / Q ≤ 540*1092/128 := by
-    rw [div_le_div_iff₀ h (by norm_num)]
-    linarith
-  apply (div_lt_div_iff_of_pos_right h).mpr
-  linarith
-
-abbrev Mat := Fin 63 → V
+abbrev Mat := Fin 2 → V
 
 def applyRows (P : Mat) (v : V) : V :=
   fun i => ∑ k, P i k * v k
@@ -154,24 +122,24 @@ def applyRows (P : Mat) (v : V) : V :=
 def update (P : Mat) (g : V → V) (x : V) : V :=
   x - applyRows P (g x)
 
-def defect (P A : Mat) (i j : Fin 63) : ℝ :=
+def defect (P A : Mat) (i j : Fin 2) : ℝ :=
   (if i = j then 1 else 0) - ∑ k, P i k * A k j
 
-def rowSize (P : Mat) (i : Fin 63) : ℝ := ∑ k, |P i k|
+def rowSize (P : Mat) (i : Fin 2) : ℝ := ∑ k, |P i k|
 
-def rowBound (P J : Mat) (δ : ℝ) (i : Fin 63) : ℝ :=
-  (∑ j, |defect P J i j|) + 63 * (rowSize P i * δ)
+def rowBound (P J : Mat) (δ : ℝ) (i : Fin 2) : ℝ :=
+  (∑ j, |defect P J i j|) + 2 * (rowSize P i * δ)
 
 def rowsLin (P : Mat) : V →ₗ[ℝ] V where
   toFun := applyRows P
   map_add' := by
     intro x y; funext i; simp [applyRows, mul_add, sum_add_distrib]
   map_smul' := by
-    intro a y; funext i; simp [applyRows, mul_sum, mul_left_comm]
+    intro a y; funext i; simp [applyRows, mul_sum, mul_left_comm, mul_add]
 
 /-- A small defect of the left-preconditioned derivative rules out a kernel
 of either square factor, by finite dimensionality. -/
-theorem ker_of_small_defect (P A : Mat) (D : Fin 63 → V →L[ℝ] ℝ)
+theorem ker_of_small_defect (P A : Mat) (D : Fin 2 → V →L[ℝ] ℝ)
     (rep : ∀ i v, D i v = ∑ j, defect P A i j * v j)
     (small : ∀ i, ‖D i‖ < 1) :
     ∀ v, applyRows P v = 0 → v = 0 := by
@@ -207,16 +175,10 @@ theorem ker_of_small_defect (P A : Mat) (D : Fin 63 → V →L[ℝ] ℝ)
   rw [map_zero]
   exact hv
 
-/-- The contraction part of Proposition 13.1 in normalized variables.
-P=C/R, J is the stored Jacobian divided by Q, E=2e/Q and δ is (13.2).
-A is the true Jacobian of the residual. Assumptions include the row
-differentiation formula for the update, the entrywise derivative error and
-the residual bound. Trivial kernel of the preconditioner follows. The
-identification of a zero of g with the target circuit and the algebraicity
-of the zero are separate arguments. -/
+/-- The residual and derivative bounds force a unique zero in the rectangle. -/
 theorem certified_zero (g : V → V) (c : V) (r E δ : ℝ)
     (hr : 0 < r) (hE : 0 ≤ E) (hδ : 0 ≤ δ)
-    (P J : Mat) (A : V → Mat) (D : Fin 63 → V → V →L[ℝ] ℝ)
+    (P J : Mat) (A : V → Mat) (D : Fin 2 → V → V →L[ℝ] ℝ)
     (hres : ∀ i, |g c i| ≤ E)
     (hd : ∀ i, ∀ x ∈ closedBall c r,
       HasFDerivAt (fun u => update P g u i) (D i x) x)
@@ -225,13 +187,13 @@ theorem certified_zero (g : V → V) (c : V) (r E δ : ℝ)
     (herr : ∀ x ∈ closedBall c r, ∀ k j, |A x k j - J k j| ≤ δ)
     (hrow : ∀ i, rowSize P i * E / r + rowBound P J δ i < 1) :
     ∃! x : V, x ∈ closedBall c r ∧ g x = 0 := by
-  have hz (i : Fin 63) : 0 ≤ rowSize P i :=
+  have hz (i : Fin 2) : 0 ≤ rowSize P i :=
     sum_nonneg fun _ _ => abs_nonneg _
-  have hbound (i : Fin 63) : 0 ≤ rowBound P J δ i := by
+  have hbound (i : Fin 2) : 0 ≤ rowBound P J δ i := by
     have := hz i
     unfold rowBound
     positivity
-  have hc (i : Fin 63) :
+  have hc (i : Fin 2) :
       dist (update P g c i) (c i) ≤ rowSize P i * E / r * r := by
     rw [div_mul_cancel₀ _ hr.ne', Real.dist_eq]
     change |c i - (∑ k, P i k * g c k) - c i| ≤ (∑ k, |P i k|) * E
@@ -241,7 +203,7 @@ theorem certified_zero (g : V → V) (c : V) (r E δ : ℝ)
     intro k _
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left (hres k) (abs_nonneg _)
-  have hl (i : Fin 63) (x : V) (hx : x ∈ closedBall c r) :
+  have hl (i : Fin 2) (x : V) (hx : x ∈ closedBall c r) :
       ‖D i x‖ ≤ rowBound P J δ i := by
     apply derivative_rows (D i x) (defect P J i) (defect P (A x) i)
       (rowSize P i * δ) (hrep i x hx)
@@ -268,36 +230,6 @@ theorem certified_zero (g : V → V) (c : V) (r E δ : ℝ)
       simp [applyRows]
   simpa only [hfix] using hu
 
-/-- A nearest-integer field satisfying the usual half-step bound must
-be the advertised field throughout the box. This statement is independent
-of the convention used for a half-integer tie. -/
-theorem unique_rounding (c x : V) (r N : ℝ) (hN : 0 < N)
-    (hx : x ∈ closedBall c r) (t u : Fin 63 → ℤ)
-    (ht : ∀ i, |N*c i - t i| + N*r < 1/2)
-    (hu : ∀ i, |N*x i - u i| ≤ 1/2) : u = t := by
-  funext i
-  have ha := abs_lt.mp (rounding_cell c x r N hN hx t ht i)
-  have hb := abs_le.mp (hu i)
-  apply le_antisymm
-  · rw [← Int.lt_add_one_iff, ← Int.cast_lt (R := ℝ)]
-    push_cast
-    linarith
-  · rw [← Int.lt_add_one_iff, ← Int.cast_lt (R := ℝ)]
-    push_cast
-    linarith
-
-/-- The three contributions to δ in (13.2), including the strict
-integer-grid margin of (13.5). -/
-theorem derivative_budget (trueAtX trueAtC prefixAtC approx Q e r : ℝ)
-    (hq : 128 ≤ Q)
-    (variation : |trueAtX - trueAtC| ≤ 64 * 63 * r)
-    (replacement : |trueAtC - prefixAtC| ≤ 4*e/Q)
-    (round : |prefixAtC - approx| ≤ (2*(2*540+1092+540*1092/Q)+1)/Q) :
-    |trueAtX - approx| ≤ (16384+4*e)/Q + 64*63*r := by
-  rw [add_div]
-  linarith only [abs_sub_le trueAtX trueAtC approx, abs_sub_le trueAtC prefixAtC approx,
-    variation, replacement, round.trans_lt (prefix_margin Q hq)]
 
 end
 end SU8.Box
-

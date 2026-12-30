@@ -2,8 +2,6 @@ import SU8.Elimination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
-/-! The two common roots in (4.2) force both extremal minors of the
-6 by 7 coefficient matrix to vanish, including at infinity. -/
 open Matrix Finset SU8.Elimination
 noncomputable section
 namespace SU8.Minor
@@ -106,7 +104,6 @@ theorem vanish {f g : ℕ → K} {z w : Option K} (h : z ≠ w)
   have hh := independent h _ _ (sub_eq_zero.mp he)
   exact nonzero w (kernel_trivial hd hw hh)
 
-
 /-- The two output quartics at coordinate and noncoordinate spinors. -/
 def sumForm (F : ℕ → ℕ → K) (z : Option K) (j : ℕ) : K :=
   match z with
@@ -165,8 +162,6 @@ theorem transform (F : ℕ → ℕ → K) (t : K) (ht : 1+t^2 ≠ 0) (v : Option
       field_simp
       ring
 
-/-- A common input pair implies vanishing of both minors with the projective
-output parameter in (4.2). This implication includes t = 0. -/
 theorem quartic_minors {F : ℕ → ℕ → K} {t : K} (ht : 1+t^2 ≠ 0)
     {v w : Option K} (hne : v ≠ w)
     (ha : first F t v = 0) (hb : second F t v = 0)
@@ -189,8 +184,6 @@ theorem exclusion {F : ℕ → ℕ → K} {M : Bool → ℕ → K}
     exact quartic_minors ht hh ha hb hc hd _
   · rw [he]
     exact quartic_minors ht hh ha hb hc hd _
-
-
 
 open Polynomial
 
@@ -237,7 +230,6 @@ theorem eval_det {A : Matrix (Fin 6) (Fin 6) K[X]}
     rw [← map_intCast (C : K →+* K[X]),coeff_C_mul,← hw σ,
       top_product _ _ (fun i => wt (σ i)) (fun i => h (σ i) i)]
     rfl
-
 
 def ps (F : ℕ → ℕ → K) (j : ℕ) : K[X] :=
   C (2*(F 0 j+F 4 j)+2*F 2 j) + C (F 3 j-F 1 j)*X^1 + C (F 0 j+F 4 j)*X^2

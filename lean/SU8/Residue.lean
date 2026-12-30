@@ -194,7 +194,6 @@ theorem regroup {R : Type*} [CommRing R] (a b c d e f : R)
   rw [← h, mul_assoc, h']
   ring
 
-
 /- Ascending Sylvester convention in Appendix A. -/
 abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) K
 def rowCoeff (f : List ℕ) (s j : ℕ) : K :=
@@ -228,7 +227,6 @@ theorem det_lu {n : ℕ} (A L U : Mat n) (r : K) (h : lu_spec A L U r) :
   rw [hA, Matrix.det_mul, Matrix.det_of_lowerTriangular L ht, Matrix.det_of_upperTriangular ht']
   simpa only [List.prod_ofFn] using hr
 
-
 /-- Lift a root obstruction through reduction of an integral polynomial.
 The leading coefficient must survive; this is the denominator condition. -/
 theorem rational_obstruction (f : ℤ →+* K) (p : ℤ[X]) (hlead : f p.leadingCoeff ≠ 0)
@@ -249,7 +247,6 @@ theorem rational_obstruction (f : ℤ →+* K) (p : ℤ[X]) (hlead : f p.leading
   rw [he,eval₂_at_apply,hr,map_zero,← eval_map] at h
   exact mul_ne_zero (pow_ne_zero p.natDegree hb) (hbase y) h.symm
 
-
 def lu_row {n : ℕ} (A L U : Mat n) (i : Fin n) : Bool :=
   (List.finRange n).all fun j =>
     decide (i < j → L i j = 0) &&
@@ -264,7 +261,6 @@ theorem check_lu {n : ℕ} (A L U : Mat n) (r : K) (h : ∀ i, lu_row A L U i = 
   apply det_lu A L U r
   exact ⟨fun i j => (h i j).1.1, fun i j => (h i j).1.2,
         fun i j => (h i j).2,hdet⟩
-
 
 open Polynomial IsLocalization IsFractionRing
 open scoped nonZeroDivisors
@@ -322,7 +318,6 @@ theorem lift_coprime (p q : ℤ[X]) (f : ℤ →+* K) (hp : f p.leadingCoeff ≠
   rw [isUnit_iff_degree_eq_zero,degree_eq_natDegree hn]
   rw [Nat.eq_zero_of_le_zero (natDegree_map_le.trans hr.le)]
   rfl
-
 
 theorem lift_scaled (p q : ℤ[X]) (f : ℤ →+* K) (hp : f p.leadingCoeff ≠ 0)
     (P Q : K[X]) (u v : K) (hu : u ≠ 0) (hv : v ≠ 0)

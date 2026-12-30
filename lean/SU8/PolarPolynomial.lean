@@ -1,7 +1,7 @@
 import SU8.Weight
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-/-! Appendix C.2. Work with integral multiples of the displayed
+/-! Work with integral multiples of the displayed
 expressions. The common factor 1010 = 2·505 is one modulo 1009.
 The variable ρ here is scaled by 1010² relative to the Gram matrix. -/
 open Matrix SU8.Radical

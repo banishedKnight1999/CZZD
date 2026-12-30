@@ -1,7 +1,7 @@
 import SU8.ProgramInputs
 import SU8.ResultantDegree
 
-/-! Appendix C.2. Build the two interpolation tables and the
+/-! Build the two interpolation tables and the
 ancillary resultants from the same symbolic coefficient arrays. -/
 open Polynomial SU8.IntegralResidual SU8.Elimination SU8.ReducedTransfer
 open SU8.PolynomialProgram SU8.GridInterpolant

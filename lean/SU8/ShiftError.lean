@@ -38,7 +38,8 @@ theorem regularized_error (s : Scale δ) {v : Factors} (h : v.unit) :
     linarith [s.1]
   exact revised_error s h (rotor_ok h).1
 
-def delta (p : ℕ) := Budget.eta p / 2048
+/-- This leaves at most 2^(-p-16) for the change in the input branch. -/
+def delta (p : ℕ) := Budget.eta p / 4194304
 
 theorem delta_scale (p : ℕ) : Scale (delta p) := by
   have a : Budget.eta p ≤ 1 := by
@@ -49,7 +50,7 @@ theorem delta_scale (p : ℕ) : Scale (delta p) := by
 
 theorem relative_error (p : ℕ) {v : Factors} (h : v.unit) :
     Encoding.F (realize v (regularize (delta p) (delta_scale p) (prepared v)) - v.value)
-      < 249/8192 * Budget.eta p := by
+      < 249/16777216 * Budget.eta p := by
   exact (regularized_error (delta_scale p) h).trans_eq (by unfold delta;ring)
 
 theorem adj_error (A B : Pair) :

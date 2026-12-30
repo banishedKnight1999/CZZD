@@ -63,7 +63,7 @@ theorem reading (hp : 1 ≤ p) (hu : certified U) (h : ‖asMatrix R-U‖ ≤ 1/
     (centres l).length ≤ 294 ∧
     (∃ z t, selected b p R l = some t ∧ Accurate t z ∧ First (V p R) s z ∧
       0 < parameter z ∧ chart (parameter z) = z) ∧
-    Rounded p (asMatrix R) U (V p R) ∧ bits p = 63*p+569+2*Nat.log 2 (p+1) := by
+    Rounded p (asMatrix R) U (V p R) ∧ bits p = 63*p+569+2*Nat.log 2 p := by
   obtain ⟨r,_,hr⟩ := certified_proxy hu h
   obtain ⟨_,_,z,hz,a,d,_,_,_,w⟩ := Compiler.ordered hp h r.1 r.2.1 hr hs m (projection hs hc hf)
   have hv : 1 ≤ H b*width p := Nat.mul_pos (Nat.succ_pos _) (by unfold width;omega)

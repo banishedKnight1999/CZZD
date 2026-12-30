@@ -1,6 +1,6 @@
 import SU8.SymPairCases
 
-/-! # Lemma 7.1 and the spin-symmetric pair
+/-! # The spin-symmetric pair
 
 The diagonal equation is checked in the magic basis. Since both local
 matrices are real there, the adjoint diagonal satisfies the same equation.

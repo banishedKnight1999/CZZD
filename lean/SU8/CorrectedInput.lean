@@ -54,7 +54,7 @@ theorem unchanged (d : Samples) (h : Ready (prepared (inputFactors d))) :
     (computed_factors d).2,original_pair]
 
 theorem corrected_error (d : Samples) :
-    Encoding.F (newQ2 d - pairGate (Q2 d)) < 249/8192 * Budget.eta (digits d) := by
+    Encoding.F (newQ2 d - pairGate (Q2 d)) < 249/16777216 * Budget.eta (digits d) := by
   rw [newQ2,← original_pair d,← Matrix.mul_sub,F_left (Sectors.un_of_su (Q3_ok d).1),
     adj_error,← (computed_factors d).2]
   exact relative_error (digits d) (computed_factors d).1

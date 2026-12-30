@@ -1,11 +1,6 @@
-import SU8.Box
-import SU8.Compiler
-import SU8.Count
-import SU8.DecisionScan
-import SU8.Givens
-import SU8.Phase
 import SU8.PhysicalCoverage
-import SU8.ProjectionAccuracy
-import SU8.Recursion
-import SU8.Reduction
 import SU8.TheoremTwoBit
+import SU8.Reduction
+import SU8.SignTest
+import SU8.Box
+import SU8.Recursion

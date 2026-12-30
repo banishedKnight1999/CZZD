@@ -1,12 +1,5 @@
 import SU8.SymPairTable
 
-/-! # Exhaustive support choices for Lemma 7.1
-
-Each of the six off-diagonal Bell pairs can be equal or opposite.
-A support containing the skew coordinate 2 corresponds to the opposite
-case.  In every branch `circle_choice` includes the identically zero row.
--/
-
 open Matrix SU8.Word SU8.Cartan SU8.Fiber SU8.Marker SU8.Selection
 open scoped ComplexConjugate Kronecker
 noncomputable section

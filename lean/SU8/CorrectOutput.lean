@@ -26,7 +26,7 @@ structure Correct (d : Samples) (U : Proxy.M 7) : Prop where
     IntegerVerifier.check (rawInput d) (result d)
   reportSize : (evidence d).length = 44
   estimate : ‖value d - U‖ ≤ (OutputCost.certificate d:ℝ)
-  strict : (OutputCost.certificate d:ℝ) < 0.294*eta (digits d)
+  strict : (OutputCost.certificate d:ℝ) < 0.263*eta (digits d)
   precision : (OutputCost.certificate d:ℝ) < eta (digits d)
   shared : ∀ T : Mat8, ‖asMatrix (rawInput d)-T‖ ≤ 1/2^(digits d+37) →
     ‖value d-T‖ ≤ (OutputCost.certificate d:ℝ)
@@ -35,7 +35,7 @@ theorem correct (d : Samples) (U : Proxy.M 7)
     (h : ‖asMatrix (rawInput d)-U‖ ≤ 1/2^(digits d+37)) : Correct d U := by
   have h₀ : ‖value d-U‖ ≤ (OutputCost.certificate d:ℝ) :=
     by rw [certificate_exact];exact verified d U h
-  have h₁ : (OutputCost.certificate d:ℝ) < 0.294*eta (digits d) ∧
+  have h₁ : (OutputCost.certificate d:ℝ) < 0.263*eta (digits d) ∧
         (OutputCost.certificate d:ℝ) < eta (digits d) := by
     rw [certificate_exact]
     exact output_error d

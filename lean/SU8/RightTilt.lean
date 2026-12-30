@@ -1,8 +1,5 @@
 import SU8.RightPlane
 
-/-! The final free Z phase in (9.9)–(9.10).
-Choose the pre-conjugation axis by imposing one real trace equation on
-Qᴴ R_Z(t)². This retains the central branch without dividing by a sine. -/
 noncomputable section
 open Matrix SU8.Fiber SU8.Word SU8.Cartan SU8.Reconstruct SU8.RightLayers SU8.RightPlane
 open scoped Kronecker ComplexConjugate
@@ -171,7 +168,6 @@ theorem tilted_axis (W : Pair) (t : Circle) (b : Single) :
     Matrix.mul_assoc W,← mul_kronecker_mul,← Matrix.mul_assoc _ _ Wᴴ,
     Matrix.mul_assoc W,← mul_kronecker_mul,Matrix.one_mul,Matrix.one_mul,cov]
 
-/-- The last right phase. The argument 'plane' is the conclusion of (9.8). -/
 theorem complete {U W : Pair} {Q : Single}
     (hu : U ∈ SU P) (hw : W ∈ SU P) (hq : Q ∈ SU B)
     (he : Uᴴ * W = Q ⊗ₖ (1:Single))
@@ -192,7 +188,6 @@ theorem complete {U W : Pair} {Q : Single}
     (SU P).mul_mem hw (tensor_su (adj (zu t)) (SU B).one_mem),hb,hv,hd,hw',ho,hcs,
     tilted_pair (uu hw) he t hq',(tilted_axis W t b).trans hh⟩
 
-/-- From the spin-trace condition (9.7) through the exact recovery (9.10). -/
 theorem from_trace {U W : Pair} {Q : Single}
     (hu : U ∈ SU P) (hw : W ∈ SU P) (hq : Q ∈ SU B)
     (he : Uᴴ * W = Q ⊗ₖ (1:Single))

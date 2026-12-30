@@ -2,7 +2,7 @@ import SU8.Proxy
 import SU8.Residue
 
 /-!
-The two simultaneous finite-field charts of §5.
+The two simultaneous finite-field charts.
 A binary tree of scalar Schur complements shares every eliminated sign prefix.
 Its certificate consists exclusively of elements of the residue field.
 -/
@@ -78,7 +78,6 @@ theorem schur (A : Mat (n+1)) (B : Mat n) (b : Bool) (r : K)
     Fin.succAbove_zero,hu,Fin.val_zero,pow_zero,one_mul,lower_mul_zero]
   simp [M,chart,diagonal_mul]
 
-
 def branch (A : Mat (n+1)) (B : Mat n) (b : Bool) (r : K) : Bool :=
   decide (r * (1 + sgn b * A 0 0) = sgn b) &&
   (List.finRange n).all fun i => (List.finRange n).all fun j =>
@@ -141,9 +140,6 @@ theorem both_signs (X Y : Mat (n+1)) (xy : Yᵀ * X = 1) (c : charts X = 553)
       rw [transpose_add,transpose_one,add_mul,one_mul,eq,add_comm (1 : Mat (n+1))]]
   exact u.mul (Matrix.isUnit_of_left_inverse eq)
 
-
-
-/-- The vectors of (A.1)-(A.2), read at either square root of -1. -/
 def vector (k : K) : Fin 4 → Fin 8 → K :=
   ![![-k,-k,1,k,-k,-k,k,-k], ![k,-1,-1,k,-1,1,k,-1],
     ![k,1,1,k,-k,1,k,-k], ![k,-1,-k,-k,k,1,1,1]]

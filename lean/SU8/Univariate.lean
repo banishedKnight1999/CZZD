@@ -1,5 +1,5 @@
 import SU8.Finite
-/-! Laurent symmetry reduction (4.9)-(4.10), without adjoining roots. -/
+
 open Polynomial Finset SU8.Elimination SU8.Finite SU8.Marker SU8.Global
 noncomputable section
 namespace SU8.Univariate
@@ -61,7 +61,6 @@ theorem piece_eval (m k : ℕ) {t : ℝ} (ht : t ≠ 0) :
     simp only [pow_add]
     linear_combination t^k*hf - (-1:ℝ)^j*t^k*(t^j)^2*he
 
-
 def fold (m : ℕ) (p : ℝ[X]) :=
   ∑ k ∈ range (2*m+1), C (p.coeff k / 2) * piece m k
 
@@ -82,8 +81,6 @@ theorem fold_identity (m : ℕ) (p : ℝ[X]) (hd : p.natDegree ≤ 2*m) {t : ℝ
       intro k _
       rw [eval_mul,eval_C,mul_left_comm (t^m), piece_eval m k ht]
       ring
-
-
 
 theorem leading_term {m : ℕ} (p q : ℝ[X]) (h : ∀ t : ℝ, t ≠ 0 →
     p.eval t = t^m * q.eval (t-t⁻¹)) (h0 : p.eval 0 ≠ 0) (hq : q.natDegree ≤ m) :
@@ -119,7 +116,6 @@ theorem leading_term {m : ℕ} (p q : ℝ[X]) (h : ∀ t : ℝ, t ≠ 0 →
 theorem coefficient (t : ℝ) :
     (-1*(t⁻¹)^(2*3))^72 * (1*(t⁻¹)^(2*72)*(-(t⁻¹)^2)^72)^3 = (t⁻¹)^(2*648) := by
   ring
-
 
 theorem fold_syl {d e m : ℕ} {f g : ℕ → ℝ[X]} (hf : weighted d f) (hg : weighted e g)
     (h : 6*d*e ≤ 2*m) {t : ℝ} (ht : t ≠ 0)

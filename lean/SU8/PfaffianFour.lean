@@ -2,7 +2,7 @@ import SU8.QuadraticFour
 import Mathlib.LinearAlgebra.Determinant
 
 /-! Pfaffian covariance for alternating four by four matrices.
-The normalization is twice the polarization in Appendix C.2. -/
+The normalization is twice the polarization in -/
 open Matrix SU8.PolarPolynomial
 noncomputable section
 namespace SU8.PfaffianFour

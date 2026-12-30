@@ -2,7 +2,7 @@ import SU8.ResidueData
 import SU8.Algorithm
 
 /-!
-# Appendix C.2. Specialize the projection to the checked residue lists.
+# Specialize the projection to the checked residue lists.
 
 The witnesses in ResidueData certify concrete polynomial identities over
 the field with 1009 elements. Here those identities feed the quotient

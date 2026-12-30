@@ -1,7 +1,6 @@
 import SU8.CenterBridge
 import SU8.Junction
 
-/-! Four-sector synthesis, §§7.11--7.21. All products are exact matrices. -/
 open Matrix SU8.Fiber SU8.Word SU8.Reconstruct SU8.CenterBridge
 open scoped ComplexConjugate Kronecker
 noncomputable section
@@ -163,7 +162,6 @@ theorem real_sandwich_y {A : M} (h : A ∈ SU B) (hb : (A 0 1).im = 0) :
   · rw [hu]; exact recover_argument _
   · rw [mul_comm u.val,conj_unit,one_mul]; exact hb'
 
-/-- Congruence form needed in (7.12). No division by the XZ norm. -/
 theorem y_congruence {A : M} (h : A ∈ SU B) :
     ∃ (C : M) (e : Circle), C ∈ SU B ∧ A = C * y e * Cᵀ := by
   obtain ⟨r,hr⟩ := y_turn h
@@ -214,7 +212,6 @@ theorem remove_congruences {X Y F G L R J : D}
   rw [he,hf,hg,bar_mul,bar_mul,bar_adj,bar_adj]
   simp only [Matrix.mul_assoc]
 
-/-- (7.11) implies (7.12), with the two common local factors retained. -/
 theorem remove_ends {X Y : D} {F₀ F₁ G₀ G₁ : M}
     (hx : X ∈ SU P) (hf : F₀ ∈ SU B) (hk : F₁ ∈ SU B) (hks : F₁ᵀ = F₁)
     (hg : G₀ ∈ SU B) (hh : G₁ ∈ SU B) (hgs : G₀ᵀ = G₀) (hhs : G₁ᵀ = G₁)
@@ -299,9 +296,6 @@ theorem sym_reciprocal (A : M) : (Aᴴ * bar A)ᵀ = Aᴴ * bar A := by
   change (Aᴴ * Aᴴᵀ)ᵀ = Aᴴ * Aᴴᵀ
   rw [transpose_mul,transpose_transpose]
 
-/-- The two relatives commute for a structural reason. Their product is
-Aᴴ conj(A), which is symmetric. This bypasses the entire cross-product
-calculation (7.19)--(7.21) and has no exceptional-axis cases. -/
 theorem relative_commute {A B' C : M}
     (hu : (Aᴴ * B')ᵀ = Aᴴ * B') (hv : (Aᴴ * C)ᵀ = Aᴴ * C)
     (hl : C * (Aᴴ * B') = bar A) :
@@ -350,9 +344,6 @@ theorem outer_pair (T : M) (u v : Circle) :
   · rw [b,Matrix.mul_assoc _ (rotZ u),(z_unit u).right,Matrix.mul_one]
   · rw [b,Matrix.mul_assoc _ (rotZ u)]
 
-/-- (7.20)--(7.21) realized by exact SU(2) matrices. The two input sectors
-are arbitrary. The last two are their conjugates in reversed order.
-The rightmost common frame is real, as required on wire three. -/
 theorem four_sectors {A B' : M} (ha : A ∈ SU B) (hb : B' ∈ SU B) :
     ∃ (β t r u v : Circle) (F : M), F ∈ SU B ∧
       A * rotZ β * rotZ t * y r = F * (rotZ v)ᴴ * (rotZ u)ᴴ ∧

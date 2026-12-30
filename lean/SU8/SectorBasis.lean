@@ -3,12 +3,6 @@ import SU8.SectorTransform
 import SU8.FinalEdge
 import SU8.RightAxisPair
 
-/-!
-Block proof of §§7.13--7.16. Equal traces of the two diagonal blocks of
-X² give the phase alignment, including singular blocks. After alignment
-X²=I is exactly the normality/commutation condition on the two blocks.
-No rank-factorization or division by a Pauli coefficient is needed.
--/
 open Matrix SU8.Fiber SU8.Word SU8.Reconstruct SU8.CenterBridge SU8.Cartan
 open scoped ComplexConjugate Kronecker
 noncomputable section
@@ -306,9 +300,6 @@ theorem reflect_word {P : D} (hp : Un P) :
   obtain ⟨T,U,he⟩ := intertwine hp' hq (by rw [grow,grow,grow]; exact hk)
   exact ⟨H,T,U,m,o,r,n,k,hh,he⟩
 
-/-- For every target A, construct the seven variables of the positive
-branch of (7.15), with d absorbed into the real spectator basis n.
-This yields (7.16) without spectral simplicity or nonzero assumptions. -/
 theorem transform_exists (A : D) (ha : A ∈ SU P) :
     ∃ (H T U : M) (m o r n k : Circle), H ∈ SU B ∧
       A * transform H m o r n k = (fx ⊗ₖ (1:M)) * blk T U := by

@@ -54,7 +54,6 @@ theorem anglePair {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ π/2) :
         (show π-2*b ∈ Set.Icc (0:ℝ) π from ⟨by linarith, by linarith⟩) h
     linarith
 
-/-- Lemma 2.1 in spectral coordinates. Both endpoints and all multiplicities are allowed. -/
 theorem balanceIff {a b c d : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) (hd : d ≤ π/2) :
     (a+d = π/2 ∧ b+c = π/2) ↔
@@ -73,15 +72,12 @@ end SU8.Balance
 namespace SU8.Balance
 open Real
 
-/-- The quantities s and q of (3.3) on the spectrum m,m,n,n. -/
 theorem pairedTraceData (m n : ℝ) :
     let s := (m+m+n+n)/2
     s = m+n ∧ s^2/2 - (m^2+m^2+n^2+n^2)/4 = m*n := by
   dsimp
   constructor <;> ring
 
-/-- Scalar multiplier in (3.4) on the m-eigenspace. Swap m,n for the
-other eigenspace. The equality case m = n needs no special branch. -/
 theorem polarMultiplier {m n : ℝ} (hm : 0 < m) (hn : 0 < n) :
     (n + √(m*n)) / (√(m*n) * √(m+n+2*√(m*n))) = 1 / √m := by
   have hp := Real.sqrt_pos_of_pos hm
@@ -95,7 +91,6 @@ theorem polarMultiplier {m n : ℝ} (hm : 0 < m) (hn : 0 < n) :
     _ = (√n ^ 2 + √m * √n) * √m := by rw [Real.sq_sqrt hn.le]
     _ = _ := by ring
 
-/-- Physical-branch part of (3.5), including P₀ = P₁ = 0. -/
 theorem positiveBranchIff {q : ℝ} (hq : 0 < q) (P₀ P₁ : ℝ) :
     P₀ + √q * P₁ = 0 ↔ P₀^2 - q * P₁^2 = 0 ∧ P₀ * P₁ ≤ 0 := by
   have hf : (P₀ + √q * P₁)*(P₀ - √q * P₁) = P₀^2 - q * P₁^2 := by
@@ -122,7 +117,6 @@ end SU8.Balance
 namespace SU8.Balance
 open Real Matrix
 
-/-- Matrix form of Lemma 2.1, with only the diagonalization supplied by CSD. -/
 theorem balanceMatrixIff {a b c d : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) (hd : d ≤ π/2)
     (H A B : Matrix (Fin 4) (Fin 4) ℂ) (hinv : B * A = 1)

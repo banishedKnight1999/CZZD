@@ -1,6 +1,6 @@
 import SU8.SeriesOrders
 
-/-! The two exceptional fibers in Appendix C.2. We separate the
+/-! The two exceptional fibers in We separate the
 construction of branch expansions from their algebraic consequences.
 Neither division nor an order of the projected numerator is an input. -/
 open Matrix PowerSeries SU8.GramDrop SU8.BranchOrders

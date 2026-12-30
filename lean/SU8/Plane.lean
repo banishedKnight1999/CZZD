@@ -1,11 +1,5 @@
 import SU8.Graded
 
-/-!
-# Real first-moment plane (3.2)
-The two column vectors span the exact transfer plane. The second
-coordinate gives a regular section for the transverse vector, while
-the point at infinity covers the entire exceptional input line.
--/
 open SU8.Selection
 noncomputable section
 namespace SU8.Plane
@@ -130,7 +124,6 @@ theorem parametrize {X Z : V} (hd : delta X Z ≠ 0) (t : ℝ) (x : S2)
     rw [he,smul_add,inv_smul_smul₀ ha,smul_smul,div_eq_inv_mul]
     rfl
 
-
 /-- The chart is injective as a map of real projective lines, even when
 the output spinor is a coordinate vector. -/
 theorem injective (hd : delta X Z ≠ 0) (t : ℝ) (z w : Option ℝ) (a : ℝ)
@@ -205,8 +198,6 @@ theorem h_degree (X Z : V) (i : Fin 3) : R 2 (fun t => h X Z t i) := by
   · exact tau_degree X Z 2
   · exact R.const 0
   · exact (tau_degree X Z 0).neg
-
-
 
 open SU8.Marker
 

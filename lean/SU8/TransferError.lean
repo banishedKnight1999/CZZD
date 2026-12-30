@@ -57,7 +57,7 @@ def revisedMatrix (d : Samples) :=
   (revisedGate d).submatrix PhysicalAudit.index.symm PhysicalAudit.index.symm
 
 theorem gate_bound (d : Samples) :
-    Encoding.F (revisedMatrix d-target d) < Budget.eta (digits d) / 32 := by
+    Encoding.F (revisedMatrix d-target d) < Budget.eta (digits d) / 65536 := by
   have a : (sourceGate d).submatrix PhysicalAudit.index.symm PhysicalAudit.index.symm =
       target d := by
     rw [source_eq];ext i j;simp

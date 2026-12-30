@@ -27,12 +27,12 @@ theorem rounding_error (d : Samples) :
 
 theorem guarantee (d : Samples) (U : Proxy.M 7) (hu : FixedProxy.certified U)
     (h : ‖asMatrix (rawInput d)-U‖ ≤ 1/2^(digits d+37)) :
-    ‖value d-U‖ ≤ error d ∧ error d < 0.294 * eta (digits d) ∧
+    ‖value d-U‖ ≤ error d ∧ error d < 0.263 * eta (digits d) ∧
       error d < eta (digits d) :=
   Rounding.strong_verifier d.1.2.property h (V:=target d)
     (certified_proxy hu h).1.2.1 (gate_bound d) (rounding_error d)
 
-theorem output_error (d : Samples) : error d < 0.294 * eta (digits d) ∧
+theorem output_error (d : Samples) : error d < 0.263 * eta (digits d) ∧
     error d < eta (digits d) := by
   obtain ⟨U,hu,h⟩ := d.2.property.2
   exact (guarantee d U hu h).2

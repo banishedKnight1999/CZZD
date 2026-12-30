@@ -5,13 +5,6 @@ import Mathlib.Data.Matrix.Block
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-!
-# Lemma 2.2. The algebraic relative fiber of a fixed CSD
-
-The matrix product Xᴴ X is the Gram presentation of positive semidefiniteness.
-We prove uniqueness of positive square roots directly, also for singular matrices.
-The spectral input is a reference CSD, not a simplicity hypothesis.
--/
 open Matrix
 open scoped Matrix ComplexConjugate
 noncomputable section
@@ -92,7 +85,6 @@ theorem Un.mul {A B : M} (h : Un A) (g : Un B) : Un (A*B) := by
     Matrix.mul_one]
   exact g
 
-/-- Equation (2.3). -/
 def Rel (H K J R : M) : Prop := Un R ∧ Positive (Rᴴ*K) ∧ J*R = -(R*H)
 
 theorem polar_square {H K J R : M} (h : Rel H K J R) :
@@ -104,7 +96,6 @@ theorem polar_square {H K J R : M} (h : Rel H K J R) :
 
 theorem polar_unique {H K J R V : M} (r : Rel H K J R) (v : Rel H K J V) :
     Rᴴ*K = Vᴴ*K := positive_root_unique r.2.1 v.2.1 ((polar_square r).trans (polar_square v).symm)
-
 
 /-- The algebraic conditions on a cosine-sine pair. -/
 structure CS (C S : M) : Prop where
@@ -182,7 +173,6 @@ theorem from_csd {A B C S P Q H K J : M} {U : W}
   rw [← ho.1,← ho.2.2.1,← ho.2.2.2]
   exact necessity ha hb cs.pos
 
-
 omit [Fintype n] [DecidableEq n] in
 private theorem zero_of_neg {X : M} (h : -X = X) : X = 0 := by
   ext i j
@@ -219,8 +209,6 @@ theorem right_quotient {U V : W} (hu : Un U) (hv : Un V) (h : obs U = obs V) :
   refine ⟨P,Q,hu'.1,hu'.2,?_⟩
   rw [← hpq,← Matrix.mul_assoc,hv.right,Matrix.one_mul]
 
-/-- Reconstruction of *all* (2.3) solutions, using only a single reference CSD.
-The second output factor is R A, including at repeated or endpoint angles. -/
 theorem reconstruct {A B C S P Q H K J R : M} {U : W}
     (cs : CS C S) (ha : Un A) (hb : Un B) (hp : Un P) (hq : Un Q)
     (hu : U = diag2 A B * core C S * diag2 P Q)
@@ -249,7 +237,6 @@ theorem reconstruct {A B C S P Q H K J R : M} {U : W}
     rw [conjTranspose_mul,← Matrix.mul_assoc,Matrix.mul_assoc R A,Matrix.mul_assoc R _ Aᴴ,
       hh.1,← neg_mul,← hr.2.2,Matrix.mul_assoc,hr.1.right,Matrix.mul_one]
   rw [ho,cs.obs_left,he,hj,hh.1]
-
 
 /-- The stabilizer has only the freedoms commuting with the diagonal D and
 fixing the image of the nonnegative diagonal T. -/
@@ -329,7 +316,6 @@ theorem unique_interior {A B D R : M} {t : n → ℂ}
     ext i j
     exact (fixes_nonzero_iff t X).mp hfix i j (hi j)
   rw [hu, Matrix.mul_one]
-
 
 /-- Nonnegative diagonal C and S on the unit circle give the required CS
 hypotheses, with an explicit Gram factor for the off-diagonal block. -/

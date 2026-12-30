@@ -1,7 +1,7 @@
 import SU8.IntegralTransfer
 import SU8.BranchOrders
 
-/-! Appendix C.2. Transfer of the checked residue data, starting with
+/-! Transfer of the checked residue data, starting with
 integral representatives of the factors rather than a supplied quotient.
 The local vanishing orders are separate hypotheses so the analytic
 branch analysis can be audited independently of polynomial arithmetic. -/

@@ -1,7 +1,7 @@
 import SU8.PaperCertificate
 import SU8.Proxy
 
-/-! Appendix C.2. From orders on the exceptional branches to the two
+/-! From orders on the exceptional branches to the two
 polynomial divisions. The simple roots of Q E are checked separately
 by reduction. The simultaneous-singularity case uses one zero from
 each of the two quartics. -/

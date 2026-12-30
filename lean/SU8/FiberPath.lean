@@ -74,7 +74,6 @@ theorem open_disk {X : M} (hx : Un X) {a : ℂ} (ha : Complex.normSq a < 1) :
   have he' : Complex.normSq a = 1 := by exact_mod_cast he
   exact ha.ne he'
 
-
 theorem step_den (X : M) (a : ℂ) (h : IsUnit (den X a)) :
     step X a * den X a = phase a • num X a := by
   rw [step,Matrix.smul_mul,Matrix.mul_assoc,
@@ -131,7 +130,6 @@ theorem step_fixed {T X : M} (ht : X*T = T) (a : ℂ) (ha : 1+a ≠ 0)
   change (1 + conj a) • (step X a*T) = (1 + conj a) • T
   rw [← Matrix.mul_smul,← h1,← Matrix.mul_assoc,step_den X a h,
     Matrix.smul_mul,h2,smul_smul,phase,div_mul_cancel₀ _ ha,h1]
-
 
 theorem step_start (X : M) : step X 0 = X := by
   have h : IsUnit (den X 0) := by simp [den]
@@ -196,7 +194,6 @@ theorem continuous_steps (X : M) (z : ℂ)
     continuous_const.add (hc.smul continuous_const)
   exact hp.smul (hn.matrix_mul hi)
 
-
 /-- Path connectivity of the entire residual fiber. Every fixed subspace and
 every eigenspace of D stays invariant throughout this path. The statement
 does not require a spectral gap or nonsingularity of T. -/
@@ -225,9 +222,6 @@ theorem path_connected_coords {A B D T : M}
     step_unitary hx _ (radial_nz hr t) (hd t), step_commutes hc _ (hd t),
     step_fixed hf _ (radial_nz hr t) (hd t), rfl⟩
 
-/-- Lemma 2.2. Any nonempty relative fiber is path connected, with its
-usual complex matrix topology. A reference CSD supplies the required point
-by from_csd. -/
 theorem relative_path_connected {H K J V : M} (hv : Rel H K J V) :
     IsPathConnected {R : M | Rel H K J R} := by
   have hi : Un (1 : M) := by simp [Un]
@@ -237,7 +231,6 @@ theorem relative_path_connected {H K J V : M} (hv : Rel H K J V) :
   rw [conjTranspose_one,Matrix.one_mul,Matrix.mul_one,Matrix.mul_one,← Matrix.mul_assoc,
       hv.1.right,Matrix.one_mul,hj] at h
   exact h
-
 
 theorem entry_bound {X : M} (hx : Un X) (i j : n) : ‖X i j‖ ≤ 1 := by
   have he := congrArg (fun A : M => (A j j).re) (show Xᴴ * X = 1 from hx)

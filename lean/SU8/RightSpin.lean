@@ -39,7 +39,6 @@ theorem control_basis {q A : Single} {c : Circle} (ha : A ∈ SU B)
   rw [s_zz,← s_same,← s_same,mult,mult,mult,Matrix.mul_assoc A,
     h,Matrix.mul_assoc A,Matrix.mul_assoc A,h',control]
 
-
 def adjust (A : Single) (a b c : Circle) :=
   (rotZ (flip a) ⊗ₖ rotZ (flip b)) * zz2 c * (Aᴴ ⊗ₖ (1:Single))
 
@@ -79,10 +78,6 @@ theorem second_spin {A L q : Single} (ha : A ∈ SU B) (hl : L ∈ SU B)
   rw [h,trace_pull,dual_adjust ha a b c hq]
   exact he
 
-
-/-- Equations (9.1) through (9.7). All local changes of basis are
-included in the two right layers. The third-wire phases have opposite
-signs in the two branches of each layer, including at coincident spectra. -/
 theorem right_raw {R S : Pair} (hr : R ∈ SU P) (hs : S ∈ SU P)
     (hg : RightAlignment.good (Rᴴ*S)) :
     ∃ (l k : Layer) (U W : Pair) (Q : Single),

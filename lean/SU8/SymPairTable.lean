@@ -1,11 +1,5 @@
 import SU8.QuatLift
 
-/-! # Two local factors in the magic basis
-
-This table is the real map q ↦ A q B†.  It makes the support check for
-Lemma 7.1 finite, even when a Cartan circle is real or purely imaginary.
--/
-
 open Matrix SU8.Word SU8.Cartan SU8.Fiber SU8.Marker SU8.Selection
 open scoped ComplexConjugate Kronecker
 noncomputable section

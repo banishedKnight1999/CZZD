@@ -5,7 +5,6 @@ open scoped Kronecker
 noncomputable section
 namespace SU8.RightAlignment
 
-/-- The simultaneous rotations and the strict Gram separation in (8.1). -/
 def good (H : Pair) : Prop :=
   ∃ (A r : Single), A ∈ SU B ∧ r ∈ SU B ∧
     (let K := (Aᴴ ⊗ₖ (1:Single))*H*(A ⊗ₖ (1:Single))

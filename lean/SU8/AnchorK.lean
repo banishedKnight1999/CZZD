@@ -1,8 +1,6 @@
 import SU8.AnchorData
 import SU8.ResidueData
 
-/-! Evaluation certificate for the bivariate determinant (4.1)
-and the degree-nine minors following (4.2). -/
 namespace SU8.AnchorK
 open Matrix SU8 SU8.Anchor SU8.Residue SU8.Residue.Code
 open SU8.ResidueData

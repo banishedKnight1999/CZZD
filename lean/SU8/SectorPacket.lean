@@ -1,6 +1,5 @@
 import SU8.SectorLayer
 
-/-! # The two branches of the change of basis in (7.16) and (7.17) -/
 open Matrix SU8.Fiber SU8.Word SU8.Reconstruct SU8.CenterBridge
 open scoped ComplexConjugate Kronecker
 noncomputable section

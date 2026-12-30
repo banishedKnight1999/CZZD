@@ -1,7 +1,6 @@
 import SU8.AxisTheorem
 import SU8.Polar
-/-! Existence of actual solutions to (3.5) for a target. The singular
-case is included for the squared equation. No topology oracle occurs here. -/
+
 open Matrix SU8.Fiber SU8.Marker SU8.Selection SU8.Global SU8.Rotation SU8.Polar
 noncomputable section
 namespace SU8.Physical

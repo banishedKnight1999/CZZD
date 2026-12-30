@@ -1,8 +1,6 @@
 import SU8.MarkLocal
 import SU8.MarkPhase
 
-/-! The determinant criterion (7.3). The original complex compression,
-including the real-part operation in the marker, is used throughout. -/
 noncomputable section
 open Matrix SU8.Fiber SU8.Marker SU8.Selection SU8.Cartan SU8.CenterBridge SU8.Word
 open scoped Kronecker ComplexConjugate
@@ -106,7 +104,6 @@ theorem marker_comm {L₁ L₂ R₁ R₂ : Single} {x y z : S1} {X : M4} {r : Rv
   rw [F,N_pair,he,pc_right hr hr₂,pc_left hl hl₂,hL,hR,pc_central,← map_mul,← map_mul]
   exact ht
 
-/-- Signed strengthening of (7.3) in the fixed generator order. -/
 theorem marker_formula {L₁ L₂ R₁ R₂ : Single} {x y z : S1} {X : M4} {r : Rv}
     (hl : L₁ ∈ SU B) (hl₂ : L₂ ∈ SU B) (hr : R₁ ∈ SU B) (hr₂ : R₂ ∈ SU B)
     (he : pairGate X = (L₁ ⊗ₖ L₂) * central x y z * (R₁ ⊗ₖ R₂))

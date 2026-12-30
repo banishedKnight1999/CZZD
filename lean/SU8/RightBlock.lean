@@ -32,7 +32,6 @@ theorem col11 {X : Pair} (h : Un X) :
     (blk X 0 1)ᴴ * blk X 0 1 + (blk X 1 1)ᴴ * blk X 1 1 = 1 := by
   simpa only [blk_one,blk_mul,blk_adj] using congrArg (fun Y => blk Y 1 1) (show Xᴴ*X=1 from h)
 
-
 theorem det_1 (X : Single) : (1-X).det = 1 - X.trace + X.det := by
   rw [det_fin_two,tr2,det_fin_two]
   simp [Matrix.one_apply]
@@ -71,7 +70,6 @@ theorem blk_zz (z : Circle) (X : Pair) (i : B) :
       cov (if i=0 then (rotZ z)ᴴ else rotZ z) (blk X i i) := by
   fin_cases i <;> simp [blk_mul,blk_adj,blk_z,cov]
 
-
 theorem centralizer {K : Pair} (hk : Un K) {G : Single}
     (h0 : (blk K 0 0)ᴴ * blk K 0 0 = G) (h1 : blk K 0 0 * (blk K 0 0)ᴴ = G)
     (h2 : (blk K 1 1)ᴴ * blk K 1 1 = G) (h3 : blk K 1 1 * (blk K 1 1)ᴴ = G) :
@@ -97,7 +95,6 @@ theorem centralizer {K : Pair} (hk : Un K) {G : Single}
   · exact w (eq_sub_of_add_eq' c1) (eq_sub_of_add_eq r0)
   · exact w (eq_sub_of_add_eq c0) (eq_sub_of_add_eq' r1)
   · exact v h2 h3
-
 
 theorem cov_star (V X : Single) : (cov V X)ᴴ = cov V Xᴴ := by
   simp [cov,Matrix.mul_assoc]
@@ -133,7 +130,6 @@ theorem z_sqrt (z : Circle) : ∃ j : Circle, rotZ z = (rotZ j)ᴴ * (rotZ j)ᴴ
   rw [← z_adjoint,conjTranspose_conjTranspose,rotZ_mul,
     show times k k = z from Subtype.ext hk]
 
-
 theorem joint_diag {X Y r : Single} (hr : r ∈ SU B)
     (hx : Xᴴ=X) (hy : Yᴴ=Y) (ht : X.trace=Y.trace) (hd : X.det=Y.det)
     (hm : (r*(X-Y)).trace.im = 0) (hne : X ≠ Y) :
@@ -159,7 +155,6 @@ theorem joint_diag {X Y r : Single} (hr : r ∈ SU B)
   rw [← hd,hc]
   simp only [cov,Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,conjTranspose_conjTranspose,
     (z_unit d).right,show (rotZ d)ᴴ*rotZ d = 1 from z_unit d]
-
 
 theorem zz_comm (z x y : Circle) :
     (rotZ x ⊗ₖ rotZ y) * zz2 z = zz2 z * (rotZ x ⊗ₖ rotZ y) := by
@@ -196,9 +191,6 @@ theorem form_first {A V : Single} (ha : A ∈ SU B) (hv : V ∈ SU B) (j d : Cir
   rw [blk_zz]
   simp only [M,L,blk_right,blk_left,cov,K]
 
-
-/-- Equation (9.2). The Gram certificate gives simultaneous commutation
-of all four blocks with a single nonscalar Hermitian matrix. -/
 theorem aligned_layer {H : Pair} (hu : H ∈ SU P) (hg : RightAlignment.good H) :
     ∃ (l : Layer) (G : Single), l.x = oneC ∧ Gᴴ = G ∧ ¬ Sc G ∧
       ∀ i j : B, blk (l.pos*H*l.negᴴ) i j * G = G * blk (l.pos*H*l.negᴴ) i j := by

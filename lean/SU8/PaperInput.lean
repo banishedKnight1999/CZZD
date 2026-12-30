@@ -1,6 +1,6 @@
 import SU8.CodeVerifier
 
-/-! Appendix C.1. Exact arithmetic on the input. Each coordinate is
+/-! Exact arithmetic on the input. Each coordinate is
 read once as a numerator and positive denominator. The modular correction
 is applied to the rounded grid, with no further read of the input. -/
 open Matrix SU8.Proxy SU8.Encoding SU8.Budget

@@ -1,7 +1,7 @@
 import SU8.Coverage
 import SU8.PhysicalAudit
 
-/-! Theorem 10.1 in ordinary lexicographic computational-basis coordinates.
+/-! Theorem 1 in ordinary lexicographic computational-basis coordinates.
 All three-qubit inputs and outputs are concrete 8 by 8 matrices. The map
 uses precisely the displayed product of unit spheres, the fixed native
 coupling at +π/4, and the prescribed two missing edges.

@@ -1,6 +1,6 @@
 import SU8.ProxySymbols
 
-/-! The five integral columns of Appendix C.2 and the squared
+/-! The five integral columns and the squared
 length of the input direction. The input coefficients are stored
 in ascending powers of c. -/
 open Polynomial SU8.PolarPolynomial SU8.Weight SU8.SpinChart

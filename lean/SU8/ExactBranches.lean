@@ -3,7 +3,7 @@ import SU8.SignalNorm
 import SU8.ExceptionalTests
 import SU8.ConcreteReduction
 
-/-! The two divisibilities in Appendix C.2 give degree 294
+/-! The two divisibilities give degree 294
 before root isolation. -/
 open SU8.Reply SU8.ProxyProgram SU8.ReducedTransfer SU8.ComplexTables
 open scoped Matrix.L2OpNorm

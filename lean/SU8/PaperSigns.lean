@@ -1,6 +1,6 @@
 import SU8.FixedProxy
 
-/-! Appendix C.1. Decide signs in row order. Unvisited rows of the
+/-! Decide signs in row order. Unvisited rows of the
 current chart are identity rows, so the determinant is precisely the
 leading minor. Equality is resolved in favor of the positive sign. -/
 open Matrix SU8.Proxy

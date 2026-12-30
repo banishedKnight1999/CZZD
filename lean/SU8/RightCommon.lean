@@ -46,7 +46,6 @@ theorem restore_motion {A : Pair} (ha : Un A) (E K : Pair) :
   rw [← Matrix.mul_assoc Aᴴ A,show Aᴴ*A=1 from ha,Matrix.one_mul,
       ← Matrix.mul_assoc Aᴴ A,show Aᴴ*A=1 from ha,Matrix.one_mul]
 
-/-- (9.11), with the phase and first meridian in the required order. -/
 theorem common_meridian {v d w : Single} (hv : Vec v) (hd : Axis d) (hw : Vec w)
     (ho : trace (v*d) = 0) (he : Un (v ⊗ₖ (1:Single) + d ⊗ₖ w)) :
     ∃ η : Circle, ∀ ξ : Circle, ∃ (s t z : Circle) (a : Single), Axis a ∧

@@ -4,15 +4,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-/-!
-# Algebra of the two triples and the junction
-
-The scope is explicit. We use real coordinates, in the order of the manuscript.
-The input to the determinant calculation is the commutator in §7.2. The witness
-Theorem in §8 uses a binary cubic and the block identities as hypotheses.
-No theorem in this file takes global SU(8) coverage as a hypothesis.
--/
-
 namespace SU8.Junction
 
 section Left
@@ -21,13 +12,11 @@ section Left
 def detOff (a12 a13 a21 a23 a31 a32 : ℝ) : ℝ :=
   a12 * a23 * a31 + a13 * a21 * a32
 
-/-- The six off-diagonal entries of [Oᵣ,diag(x,y,z)] from (7.4). -/
 def commDet (a b c d x y z : ℝ) : ℝ :=
   detOff (2 * (b*c + a*d) * (y-x)) (2 * (b*d - a*c) * (z-x))
     (2 * (b*c - a*d) * (x-y)) (2 * (c*d + a*b) * (z-y))
     (2 * (b*d + a*c) * (x-z)) (2 * (c*d - a*b) * (y-z))
 
-/-- The signed polynomial behind (7.3), before taking absolute values. -/
 theorem commDet_factor (a b c d x y z : ℝ)
     (h : a^2+b^2+c^2+d^2=1) :
     commDet a b c d x y z = 16*a*b*c*d*(x-y)*(x-z)*(y-z) := by
@@ -61,8 +50,6 @@ theorem circle_choice (a b : ℝ) :
   · rw [← mul_div_assoc, ← mul_div_assoc, ← add_div]
     rw [show a*b + b*(-a)=0 by ring, zero_div]
 
-/-- Vanishing of all components of the cross product in (7.21).
-No division by a trigonometric weight or vector norm occurs. -/
 theorem left_common_axis (r₀ rₑ r_d s₀ sₑ s_d : ℝ) :
     let u := -s₀*rₑ+r₀*sₑ
     let v := s_d*rₑ-sₑ*r_d
@@ -84,8 +71,6 @@ end Left
 section Right
 open Real
 
-/-- The two determinant identities in (8.15), using (8.7).
-Use each of the three cyclic permutations for i,j,k. -/
 theorem cartan_minors (a b c : ℝ) :
     let x₀ := cos a * cos b * cos c
     let y₀ := sin a * sin b * sin c
@@ -101,8 +86,6 @@ theorem cartan_minors (a b c : ℝ) :
   rw [sin_two_mul, cos_add, cos_sub, sin_add, sin_sub]
   constructor <;> ring
 
-/-- Coordinates of vᵢ and vⱼ in the orthonormal frame t,Jt in (8.13).
-The second coordinates in this frame are -dᵢ and -dⱼ. -/
 theorem determinant_rotated (x y a b c d : ℝ) (h : x^2+y^2=1) :
     (-b*x+a*y)*(c*x+d*y)-(a*x+b*y)*(-d*x+c*y)=a*d-b*c := by
   calc
@@ -119,7 +102,6 @@ def minor (X Y : Col) (i j : Fin 4) : ℝ := X i * Y j - Y i * X j
 
 def Full (X Y : Col) : Prop := ∃ i j, minor X Y i j ≠ 0
 
-/-- The mean-minor formula immediately after (8.13). -/
 theorem paired_minor_sum (s w u d : Col) (i j : Fin 4) :
     minor (colX s w u d) (colY s w u d) i j +
     minor (colX s (-w) u d) (colY s (-w) u d) i j =
@@ -175,7 +157,6 @@ theorem full_kernel (X Y : Col) (a b : ℝ) (h : Full X Y)
     calc
       _ = (a*X j+b*Y j)*X i - (a*X i+b*Y i)*X j := by unfold minor; ring
       _ = 0 := by rw [hk i,hk j]; ring
-
 
 def dot (X Y : Col) : ℝ := ∑ i, X i * Y i
 def gramDet (X Y : Col) := dot X X * dot Y Y - (dot X Y)^2
@@ -234,7 +215,6 @@ theorem full_both (s w u d : Col)
   · exact ⟨h, he.mp h⟩
   · exact ⟨he.mpr h, h⟩
 
-/-- R(0,MP)=4Q in (8.5), in the quaternion convention of §7. -/
 def fourQ (R : Col) (x y z : ℝ) : Col :=
   ![-R 1*x-R 2*y-R 3*z,
     R 0*x-R 2*z+R 3*y, R 0*y-R 3*x+R 1*z, R 0*z-R 1*y+R 2*x]
@@ -242,7 +222,6 @@ def fourQ (R : Col) (x y z : ℝ) : Col :=
 def seventh (R : Col) (x y z : ℝ) : ℝ :=
   fourQ R x y z 1 * x + fourQ R x y z 2 * y + fourQ R x y z 3 * z
 
-/-- (8.11), second identity. -/
 theorem seventh_factor (R : Col) (x y z : ℝ) :
     seventh R x y z = R 0 * (x^2+y^2+z^2) := by
   simp [seventh,fourQ]
@@ -260,9 +239,6 @@ theorem fourQ_sq (R : Col) (x y z : ℝ) :
   simp [fourQ]
   ring
 
-
-/-- The vector with entries uᵢ(FᵀR)ᵢ obtained by the cofactor expansion
-of (8.8). Projecting orthogonally to s gives length ‖P‖ by (8.9). -/
 def weighted (s u d : Col) : Col :=
   ![s 0 * u 0 * (d 1 * d 2 * d 3),
     s 1 * u 1 * (d 0 * d 2 * d 3),
@@ -342,7 +318,6 @@ theorem length_nonzero (s u d : Col) (ℓ : ℝ)
     (fun k _ => sq_nonneg (v k - s k * c))).mp he i (Finset.mem_univ i)
   exact sub_eq_zero.mp (sq_eq_zero_iff.mp hi)
 
-
 /-- Real data at a given direction t. Columns Fᵢ express the quaternion
 frame and (x,y,z) is MP. -/
 structure RightFrame where
@@ -361,10 +336,6 @@ structure RightFrame where
 
 def RightFrame.q4 (p : RightFrame) := fourQ p.R p.x p.y p.z
 
-/-- Explicit interface to the preceding block algebra. The hypotheses are
-(8.13), the norm of s, the cofactor projection formula from (8.8)–(8.9),
-Gram-determinant equality, and the two equations in (8.12) for 4Q.
-The nonvanishing of P, MP and Q is NOT assumed. -/
 structure Protected (p : RightFrame) : Prop where
   hs : ∀ i, p.s i ≠ 0
   hd : ∀ i j, i ≠ j → p.d i * p.u j - p.u i * p.d j ≠ 0
@@ -378,7 +349,6 @@ structure Protected (p : RightFrame) : Prop where
   hminus : ∀ i, dot (p.F i) p.q4 = 4 * p.ℓ *
     ((p.ℓ+p.δ)*colX p.s (-p.w) p.u p.d i + p.β*colY p.s (-p.w) p.u p.d i)
 
-/-- Both signs in (8.12) force Q ≠ 0. -/
 theorem Q_nonzero (p : RightFrame) (h : Protected p) : p.q4 ≠ 0 := by
   have hl := length_nonzero p.s p.u p.d p.ℓ h.hs h.hd h.hu h.hlen
   have hn : 4 * p.ℓ ≠ 0 := mul_ne_zero (by norm_num) hl
@@ -462,7 +432,6 @@ theorem admissible_real_lift (a b c d : ℝ) (p : ℝ → ℝ → RightFrame)
 
 end Right
 
-
 section Central
 
 /-- Quaternion (a,x,y,z) represents aI+i(xX+yY+zZ). -/
@@ -497,7 +466,6 @@ theorem conjugate_pair (t u x y z : ℝ)
     _ = t^2+u^2*(x^2+y^2+z^2) := by ring
     _ = 1 := by rw [hn, mul_one,hc]
 
-/-- Product formula (9.9), with C = t²-u² and S' = 2tu. -/
 theorem right_sandwich (t u x y z a b c : ℝ)
     (hc : t^2+u^2=1) (hn : x^2+y^2+z^2=1) :
     let q := rotBar t u x y z
@@ -545,7 +513,6 @@ theorem right_sandwich_conjugated (t u x y z a b c : ℝ)
   simp only [qm,Prod.mk.injEq]
   exact ⟨by ring,by ring,by ring,by ring⟩
 
-/-- Equation fixing z_t² in §9.3, including the double-zero case. -/
 theorem perpendicular_choice (x y z a b c r s p : ℝ) :
     ∃ C S : ℝ, C^2+S^2=1 ∧
       (C*a+S*(y*c-z*b))*r + (C*b+S*(z*a-x*c))*s + (C*c+S*(x*b-y*a))*p = 0 := by
@@ -556,7 +523,6 @@ theorem perpendicular_choice (x y z a b c r s p : ℝ) :
     _ = (a*r+b*s+c*p)*C + ((y*c-z*b)*r+(z*a-x*c)*s+(x*b-y*a)*p)*S := by ring
     _ = 0 := he
 
-/-- Both first-wire junctions in (9.17) with j=t+it, 2t²=1. -/
 theorem fixed_first_wire (t : ℝ) (ht : 2*t^2=1) :
     let g : Quat := (1/2,-1/2,-1/2,1/2)
     qm (t,-t,0,0) (t,0,0,t) = g ∧
@@ -567,10 +533,8 @@ theorem fixed_first_wire (t : ℝ) (ht : 2*t^2=1) :
 
 end Central
 
-
 section GramBridge
 
-/-- The identity on each diagonal entry of (8.6). -/
 def phaseLaw (u d : Col) (S C κ : ℝ) : Prop :=
   ∀ i, S * (u i ^ 2 - d i ^ 2) - 2*C*u i*d i = κ
 
@@ -649,8 +613,6 @@ end GramBridge
 
 section ProjectionBridge
 
-/-- Dot products for normalized and orthogonal real columns s,w.
-The equation ℓw+βs=v is (8.9) written in the F frame. -/
 theorem column_projected_length (v s w : Col) (ℓ β : ℝ)
     (hs : dot s s = 1) (hw : dot w w = 1) (ho : dot s w = 0)
     (he : ∀ i, v i = ℓ*w i + β*s i) :
@@ -687,8 +649,6 @@ theorem weighted_contract (s u d : Col) (i : Fin 4) :
     decide
   rcases hi with rfl | rfl | rfl | rfl <;> simp [weighted] <;> ring
 
-/-- The two sign choices in (8.12) follow algebraically from just the
-one expression in (8.11) and the cofactor relation. -/
 theorem right_both_signs (s u d w δ β ℓ : ℝ)
     (h : (ℓ*w + β*s)*d = δ*(s*u)) :
     let m := (ℓ^2-δ^2)*(s*u)-β*(ℓ*w*u-δ*s*d)
@@ -739,7 +699,6 @@ theorem protected_of_projected (p : RightFrame) (h : Projected p) : Protected p 
 
 end ProjectionBridge
 
-
 /-- Stronger version of admissible_real_lift, with earlier hypotheses. -/
 theorem admissible_of_projected (a b c d : ℝ) (p : ℝ → ℝ → RightFrame)
     (hc : ∀ x y, x^2+y^2=1 → (p x y).R 0 = binaryCubic a b c d x y)
@@ -750,7 +709,6 @@ theorem admissible_of_projected (a b c d : ℝ) (p : ℝ → ℝ → RightFrame)
       seventh (p x y).R (p x y).x (p x y).y (p x y).z = 0 :=
   admissible_real_lift a b c d p hc
     (fun x y hxy => protected_of_projected _ (hp x y hxy))
-
 
 section QuaternionBridge
 
@@ -764,8 +722,6 @@ def det3 (R a ν : Col) (i j k : Fin 4) :=
 
 def Plane (R a ν : Col) := ∀ i j k, det3 R a ν i j k = 0
 
-/-- The coplanar quaternion identity between (8.10) and (8.11). This
-includes the linearly dependent case of a,ν without a division. -/
 theorem quaternion_plane (R a ν : Col) (h : Plane R a ν) (i : Fin 4) :
     fourQ R (-4*skew a ν 1 2 3) (-4*skew a ν 2 3 1) (-4*skew a ν 3 1 2) i =
         4 * (dot ν R * a i - dot a R * ν i) := by
@@ -781,8 +737,6 @@ theorem quaternion_plane (R a ν : Col) (h : Plane R a ν) (i : Fin 4) :
         simp [err,det3,dot,Fin.sum_univ_four,fourQ,skew] <;> ring
     _ = _ := by rw [herr,add_zero]
 
-/-- Frame-coordinate version of the first identity in (8.11), derived from
-the vector in (8.10), plane minors, and the scalar projections. -/
 theorem projected_q (p : RightFrame) (a ν : Col)
     (ha : ∀ i, dot (p.F i) a = p.s i*p.u i)
     (hv : ∀ i, dot (p.F i) ν = p.ℓ*p.w i*p.u i - p.δ*p.s i*p.d i)
@@ -805,7 +759,6 @@ theorem projected_q (p : RightFrame) (a ν : Col)
       ring
     _ = _ := by rw [ha i, hv i, hR, hβ]
 
-/-- The phase relation in (8.6) follows from Im(zᵢ²) being constant. -/
 theorem phase_law_rotated (u d : Col) (a b κ : ℝ)
     (hc : a^2+b^2=1)
     (h : ∀ i, 2 * (a*u i+b*d i) * (b*u i-a*d i) = κ) :
@@ -820,8 +773,6 @@ theorem phase_law_rotated (u d : Col) (a b κ : ℝ)
 
 end QuaternionBridge
 
-
-/-- An entry point using (8.10) and coplanarity in place of (8.11). -/
 theorem projected_of_plane (p : RightFrame) (a ν : Col)
     (hs : ∀ i, p.s i ≠ 0)
     (hd : ∀ i j, i ≠ j → p.d i * p.u j - p.u i * p.d j ≠ 0)
@@ -878,8 +829,6 @@ theorem phase_nonzero (u d : Col) (S C κ : ℝ)
       _ = 0 := by rw [h02,h12];ring
   exact hd 0 2 (by decide) (by rw [hu,hv];ring)
 
-/-- The linear identity after (8.9) yields the required plane even when
-sin(2φ) vanishes, because κ is nonzero on the protected data. -/
 theorem plane_of_phase (R a ν u d : Col) (S C κ β δ : ℝ)
     (h : phaseLaw u d S C κ) (hsc : S^2+C^2=1)
     (hd : ∀ i j, i ≠ j → d i * u j - u i * d j ≠ 0)

@@ -1,7 +1,5 @@
 import SU8.RationalDecision
 
-/-! Doubling loop of Appendix C.3. A stream of rational approximants is
-the only information about an individual root used by the decision code. -/
 open SU8.RootFamily SU8.BitCost SU8.Doubling SU8.RationalDecision Polynomial
 namespace SU8.Refinement
 set_option maxHeartbeats 800000

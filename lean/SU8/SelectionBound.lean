@@ -13,8 +13,6 @@ theorem coefficients (U : M8) : Represents U (Quartic.coefficients U) := by
 theorem nonsingular {U : M8} (hu : Un U) (hk : deltaK (Quartic.coefficients U) ≠ 0) :
     Regular U := regular hu (coefficients U) hk
 
-/-- Proposition 4.3 in the target chart, including the physical test
-and recovery. No existential assumptions on balanced inputs or roots. -/
 theorem four_tests {U : M8} {E : Triple} (hu : Un U) (D : Forms U E)
     (ht : transversal U) (hk : deltaK (Quartic.coefficients U) ≠ 0)
     (hb : vertical D ≠ 0) (hp : (projection D).eval 0 ≠ 0) :

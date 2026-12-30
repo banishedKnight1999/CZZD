@@ -2,7 +2,7 @@ import SU8.Zero
 import SU8.Rotation
 import SU8.CSD
 import Mathlib.Data.Matrix.Notation
-/-! Theorem 1.1 for a great circle given by any unit normal n.
+/-! Choice of bases for a great circle given by any unit normal n.
 All tensor products in the marker use the order 00,01,10,11. -/
 open Matrix SU8.Fiber SU8.Marker SU8.Selection SU8.Global SU8.Rotation
 open scoped ComplexConjugate
@@ -123,7 +123,7 @@ theorem turn_circle (n : S2) (w : S1) :
   exact hh
 
 
-/-- Manuscript Theorem 1.1 for any unit normal of the output circle.
+/-- Choice of bases for any unit normal of the output circle.
 The relative phase is retained. -/
 theorem compatible_axes (U : M8) (hu : Un U) (n : S2) :
     ∃ (x y : S2) (L R : M8) (u : Angles) (A B P Q : M4),

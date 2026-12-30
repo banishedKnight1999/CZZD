@@ -91,8 +91,6 @@ theorem scalar_minus {K A : M4} (ha : Un A) {m n : ℝ}
   rw [← T_sub t t m n,T_same,Matrix.mul_sub,Matrix.sub_mul,
     Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_one,ha.right,hd]
 
-
-/-- The two identities (B.2) on the actual Hermitian sector. -/
 theorem quadratic {K A : M4} (ha : Un A) {m n : ℝ}
     (hd : D K = A * T m n * Aᴴ) :
     D K ^ 2 - (s K : ℂ) • D K + (q K : ℂ) • (1 : M4) = 0 ∧
@@ -147,7 +145,6 @@ theorem explicit_polar {K A B : M4} (ha : Un A) (hb : Un B) {x y : ℝ}
   refine ⟨hd,?_⟩
   rw [polar,numerator ha hb hx hy h,inv_smul_smul₀ (show (den K : ℂ) ≠ 0 by exact_mod_cast hd.ne')]
 
-
 def C (u : Angles) : M4 := diagonal (fun i => (Real.cos (Ang u i) : ℂ))
 def S (u : Angles) : M4 := diagonal (fun i => (Real.sin (Ang u i) : ℂ))
 
@@ -185,8 +182,6 @@ theorem sines (u : Angles) (had : u.a + u.d = Real.pi/2)
   funext i
   fin_cases i <;> simp [Ang,hc,hd,-Complex.ofReal_sin]
 
-/-- This statement includes arbitrary positive rescaling of the blocks, as
-required for unnormalized projective axes in (3.2). -/
 theorem scaled_csd (u : Angles) {U : M8} {A B P Q H K J : M4}
     (hp : Un P) (hq : Un Q)
     (hf : U = diag2 A B * core (C u) (S u) * diag2 P Q)
@@ -226,7 +221,6 @@ theorem has_relative {U : M8} {H K J : M4} (hu : Un U)
   obtain ⟨u,A,B,P,Q,ha,hb,hp,hq,hf⟩ := SU8.CSD.exists_csd U hu
   exact ⟨_,from_csd (SU8.CSD.reference_cs u) ha hb hp hq hf ho⟩
 
-/-- Full uniqueness and recovery in (3.4) for nonsingular balanced blocks. -/
 theorem polar_iff {U : M8} {H K J : M4} (hu : Un U)
     (ho : obs U = fromBlocks H Kᴴ K J) (ht : H.trace = 0) (hb3 : (H^3).trace = 0)
     {c : ℝ} (hc : 0 < c) (hp : 0 < q ((c : ℂ) • K)) :
@@ -239,7 +233,6 @@ theorem polar_iff {U : M8} {H K J : M4} (hu : Un U)
   obtain ⟨R,hr⟩ := has_relative hu ho
   exact ⟨(h R hr).1,fun V => ⟨fun hv => (h V hv).2.symm, fun hv =>
     (show V = R from hv.trans (h R hr).2).symm ▸ hr⟩⟩
-
 
 theorem regular_iff {K A B : M4} (ha : Un A) (hb : Un B) {x y : ℝ}
     (h : K = B * T x y * Aᴴ) : 0 < q K ↔ K.det ≠ 0 := by
@@ -353,7 +346,6 @@ theorem value_det {a r : ℝ} (h : r^2 = a) (X : M3 × M3) :
 
 end Pair
 
-
 def reduced (E : Triple) (K : M4) : ℝ × ℝ :=
   Pair.determinant (q K) (Pair.gram (q K) (Pair.compress E (q K) (L K 0,K)))
 
@@ -384,9 +376,6 @@ theorem positive_test (E : Triple) (K : M4) (hp : 0 < q K) (hd : 0 < den K) :
   rw [polar,F_homogeneous,mul_eq_zero,or_iff_right hn,← reduction E K (Real.sq_sqrt hp.le)]
   exact SU8.Balance.positiveBranchIff hp _ _
 
-/-- Physical filtering (3.5), simultaneously in both directions. An input
-solving the unsquared conditions gives the relative matrix, and conversely.
-The common scale is free. -/
 theorem physical_test (E : Triple) {U : M8} {H K J : M4} (hu : Un U)
     (ho : obs U = fromBlocks H Kᴴ K J) (ht : H.trace = 0)
     {c : ℝ} (hc : 0 < c) (hk : K.det ≠ 0) :
@@ -421,7 +410,6 @@ theorem recover (E : Triple) {U : M8} {H K J : M4} (hu : Un U)
   refine ⟨u,A,B,P,Q,ha,hb,hP,hQ,hf,had,hbc,hR,?_⟩
   rw [hR]
   exact (positive_test E _ hp hd).mpr ⟨hz,hs⟩
-
 
 /-! The actual determinant computation has polynomial coefficients along
 any affine input line, including all degenerate directions. -/
@@ -521,7 +509,6 @@ theorem MP.gram {X : ℝ → M3 × M3} (hx : MP 6 4 X) (hf : R 4 f) (i j : Fin 3
   have h := (hx.mul hx.adj hf).sub (hx.adj.mul hx hf)
   exact ⟨(h.1 i j).1,(h.2 i j).1⟩
 
-
 variable {u v : ℝ → ℝ × ℝ}
 theorem RP.add (hu : RP d e u) (hv : RP d e v) : RP d e (fun x => u x + v x) :=
   ⟨hu.1.add hv.1,hu.2.add hv.2⟩
@@ -604,7 +591,6 @@ theorem det_zero {p r : Projection.Triple ℝ} {x : ℝ}
     unfold quad at hu hv hw
     linear_combination (v.b*w.c-v.c*w.b)*hu + (u.c*w.b-u.b*w.c)*hv + (u.b*v.c-u.c*v.b)*hw
   exact aux r _ _ hr h₁ h₂
-
 
 def pencil (A B : M4) (x : ℝ) := A + (x : ℂ) • B
 
@@ -689,7 +675,6 @@ theorem signed_criterion (E : Marker.Triple) {p r : Projection.Triple ℝ}
     have ht := (Balance.positiveBranchIff hp _ _).mp hs
     exact ⟨hc,ht.1,ht.2,hp⟩
 
-
 /-- Degree bounds along the actual affine input pencil, derived entry by entry
 without an oracle for the projected coefficients. -/
 theorem degrees (E : Marker.Triple) (A B X Y : M4) :
@@ -752,7 +737,6 @@ theorem extraneous (E : Triple) {K A B : M4} (ha : Un A) (hb : Un B) {x y : ℝ}
       rw [L,scalar_minus ha hd,hs,hr,← heq,add_neg_cancel_right,sub_self,T_same,
         Complex.ofReal_zero,zero_smul,Matrix.mul_zero,Matrix.zero_mul,Matrix.mul_zero]
     rw [ht,zero_marker,mul_zero]
-
 
 /-- Exact factorization on the balanced real locus. The second frame
 contains the involution distinguishing the two singular subspaces.
@@ -842,8 +826,6 @@ theorem reverse_coefficients (E : Triple) (K : M4) :
 theorem reverse_squared (E : Triple) (K : M4) : squared E (-Kᴴ) = squared E K := by
   simp [squared,P₀,P₁,reverse_coefficients,(reverse_parameters K).2]
 
-
-
 theorem central_dets (u : Angles) (had : u.a + u.d = Real.pi/2)
     (hbc : u.b + u.c = Real.pi/2) :
     (C u).det = ((Real.sin (2*u.a)*Real.sin (2*u.b) : ℝ) : ℂ) / 4 ∧
@@ -854,8 +836,6 @@ theorem central_dets (u : Angles) (had : u.a + u.d = Real.pi/2)
     Real.sin_pi_div_two_sub,Real.sin_two_mul,-Complex.ofReal_cos,-Complex.ofReal_sin]
   all_goals constructor <;> ring
 
-/-- The matrix implication in the exclusion test (4.1). At a singular
-balanced compression each of the four rotated blocks is singular. -/
 theorem singular_four_blocks {U : M8} {H K J : M4} (hu : Un U)
     (ho : obs U = fromBlocks H Kᴴ K J) (ht : H.trace = 0) (hb3 : (H^3).trace = 0)
     (hk : K.det = 0) :

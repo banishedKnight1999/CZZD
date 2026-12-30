@@ -1,7 +1,7 @@
 import SU8.SeriesBridge
 import SU8.FrameCertificate
 
-/-! Appendix C.2 to C.3. Connect the physical basis argument to the
+/-! Connect the physical basis argument to the
 least acceptable root. The projection hypotheses are identities for
 each compatible frame; they do not assert that a passing root exists. -/
 open Matrix SU8.TransferK SU8.FixedProxy SU8.Selection SU8.Physical SU8.Budget

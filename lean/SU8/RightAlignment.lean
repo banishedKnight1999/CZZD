@@ -1,6 +1,6 @@
 import SU8.RightDensity
 
-/-! A global regularization lemma for §8. The neighborhood statement
+/-! A global regularization lemma. The neighborhood statement
 is on actual two-qubit matrices in SU(4), including degenerate inputs. -/
 
 open Filter Topology Matrix SU8.Word SU8.Cartan SU8.Junction SU8.Fiber SU8.RightLayers SU8.Selection
@@ -76,8 +76,6 @@ theorem approximate (s : Col) (hu : dot s s = 1) {R L M : Single}
   filter_upwards [vary_normal s,regular_arcs x y z] with t h d
   exact ⟨family_su hR hL hM h.1 _ _ _,regular hR hL hM h.1 h.2 _ _ _ d⟩
 
-/-- Proposition 8.1, qualitative version. No Cartan simplicity,
-invertibility of a cofactor matrix, or spectral gap is assumed. -/
 theorem global (H : Pair) (h : H ∈ SU P) :
     H ∈ closure {U : Pair | U ∈ SU P ∧ good U} := by
   obtain ⟨A,L,R,M,x,y,z,hA,hL,hR,hM,rfl⟩ := signed_cartan H h

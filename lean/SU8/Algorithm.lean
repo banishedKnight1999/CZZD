@@ -1,6 +1,6 @@
 import SU8.Projection
 
-/-! # The reduced selection polynomial of Appendix C.2
+/-! # The reduced selection polynomial
 
 The numerator is P times the product A of a quartic resultant with its
 conjugate. The denominator is Q⁸ E². The factor identities give the
@@ -103,7 +103,6 @@ theorem evaluate (h : Factors d) {z : K} (hz : eval z (denominator d) ≠ 0) :
   apply (eq_div_iff hz).2
   rw [← eval_mul, exact_division h, eval_mul]
 
-/-- Eq. (C.23), on the integer nodes 0 through 294. -/
 theorem interpolation [CharZero K] (h : Factors d)
     (hs : ∀ i : ℕ, i ≤ 294 → eval (i : K) (denominator d) ≠ 0) :
     reduced d = Lagrange.interpolate (Finset.range 295) (fun i : ℕ => (i : K))

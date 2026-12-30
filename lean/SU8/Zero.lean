@@ -166,7 +166,6 @@ theorem local_bit (l : D → Label) (t : Channel) (v : D → ℝ) (b : D → F)
     have hy' : 0 < v y := hy
     simp [he,bit,hy']
 
-/-- The product-of-spheres zero lemma for the exact representation in (2.6). -/
 theorem zero_principle : ZeroPrinciple revX revY := by
   intro h g ch cg ha hb ga gb
   by_contra bad

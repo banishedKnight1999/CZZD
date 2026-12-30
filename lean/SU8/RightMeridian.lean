@@ -1,10 +1,6 @@
 import SU8.RightAxis
 import SU8.LeftParity
 
-/-! # Closing both meridian constraints in (9.11)
-Use a frame for d and a frame for w. The first transformed one-body
-term has zero diagonal. A single homogeneous circle equation kills the
-entire correlation. The same construction applies when w is zero. -/
 open Matrix SU8.Fiber SU8.Word SU8.Cartan
 open SU8.Reconstruct SU8.CenterBridge SU8.AxisPlane SU8.RightLayers
 open SU8.LeftBorder

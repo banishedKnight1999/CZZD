@@ -5,12 +5,6 @@ import Mathlib.Data.Complex.Trigonometric
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-/-!
-# The determinant marker, (2.4) and (2.5)
-
-The three complex matrices E are arbitrary. In particular one can substitute
-the Pauli family of §2. No assumption of unitarity on the argument X is needed.
--/
 noncomputable section
 namespace SU8.Marker
 open Matrix
@@ -20,7 +14,6 @@ abbrev M4 := Matrix (Fin 4) (Fin 4) ℂ
 abbrev M3 := Matrix (Fin 3) (Fin 3) ℂ
 abbrev Triple := Fin 3 → M4
 
-/-- Compressed exterior action in the convention of (2.4). -/
 def N (E : Triple) (X : M4) : M3 :=
   fun i j => (1 / 4 : ℂ) * trace ((E j)ᴴ * Xᵀ * E i * X)
 
@@ -84,19 +77,16 @@ theorem F_unit (E : Triple) (X : M4) (z : ℂ) (hz : ‖z‖ = 1) :
     F E (z • X) = F E X := by
   rw [F_homogeneous, hz, one_pow, one_mul]
 
-/-- First identity of (2.5). -/
 theorem F_phase (E : Triple) (X : M4) (φ : ℝ) :
     F E (Complex.exp (Complex.I * (φ : ℂ)) • X) = F E X := by
   apply F_unit
   rw [mul_comm, Complex.norm_exp_ofReal_mul_I]
 
-/-- Second identity of (2.5). The odd determinant dimension is essential. -/
 theorem F_adjoint (E : Triple) (X : M4) :
     F E Xᴴ = -F E X := by
   unfold F
   rw [N_adjoint, gramDiff_adjoint, det_neg, Fintype.card_fin]
   norm_num
-
 
 /-- Input reversal and oriented output reversal, allowing arbitrary unit phase. -/
 theorem F_reversals (E : Triple) (X : M4) (z : ℂ) (hz : ‖z‖ = 1) :

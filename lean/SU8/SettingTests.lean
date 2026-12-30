@@ -68,7 +68,7 @@ theorem eta_cost : Reg live (fun d => Budget.eta (digits d)) := by
 
 theorem delta_cost : Reg live (fun d => delta (digits d)) := by
   apply eta_cost.div
-  simpa using Reg.nat live 2048
+  simpa using Reg.nat live 4194304
 
 open scoped Classical in
 theorem regularize_cost {b : Samples → Setting} (h : Ok live b) :

@@ -111,7 +111,7 @@ namespace SU8.Word
 /-- Separate the free first bit from bits two and three. -/
 def outer : T ≃ P × B := Equiv.prodComm B P
 
-/-- The fixed compensated coupling (10.2a). -/
+/-- The fixed compensated coupling. -/
 def fixedC : Gate :=
   diagonal fun t => if t.2.1 = 0 then 1 else if t.1 = 0 then -Complex.I else Complex.I
 

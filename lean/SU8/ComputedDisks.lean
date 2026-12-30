@@ -60,7 +60,7 @@ theorem ordered_accuracy (ε : ℝ) (h₀ : 0 < ε) (h₁ : ε < 1)
       (r:ℝ) = Encoding.bound p (asMatrix R) (output w) ∧
       ‖output w - U‖ ≤ (r:ℝ) ∧ (r:ℝ) < eta p ∧ eta p ≤ ε ∧
       ∀ T : Mat8, ‖asMatrix R-T‖ ≤ 1/2^(p+37) → ‖output w-T‖ ≤ (r:ℝ)) ∧
-    bits p = 63*p+569+2*Nat.log 2 (p+1) := by
+    bits p = 63*p+569+2*Nat.log 2 p := by
   have unit : FixedProxy.certified U := ⟨hu,hd⟩
   have d := isolation unit hin
   obtain ⟨e,m,a,w,b,_⟩ := from_disks ε h₀ h₁ R U hu hd hin _ _ d

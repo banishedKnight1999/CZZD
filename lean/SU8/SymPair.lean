@@ -26,7 +26,6 @@ theorem symmetric_lift {L R F : Single} {r : Rv} (hr : R ∈ SU B)
     show ((Rᵀ)ᴴ)ᵀ = Rᴴ by rfl, show (Rᴴ)ᵀ = (Rᵀ)ᴴ by rfl]
   simp only [Matrix.mul_assoc]
 
-/-- The iY component of L eⱼ R̅ in the convention of (7.5). -/
 def ell (L R : Single) (j : Fin 4) : ℝ :=
   ((L * quatW (Pi.single j 1) * (Rᵀ)ᴴ) 0 1).re
 
@@ -80,7 +79,6 @@ theorem spin_laws :
       simp [pauliY,kroneckerMap_apply]
   · rw [← mul_kronecker_mul,hy,one_kronecker_one]
 
-/-- (7.7), including the second local factor's ordinary symmetry. -/
 theorem symmetric_pair {L₁ L₂ R₁ R₂ : Single} {x y z : S1} {r : Rv} {Q₀ Q₁ : Pair}
     (hl₁ : L₁ ∈ SU B) (hl₂ : L₂ ∈ SU B) (hr₁ : R₁ ∈ SU B) (hr₂ : R₂ ∈ SU B)
     (hr : R₂ * L₂ = quatW r) (hc : Cases r x y z)

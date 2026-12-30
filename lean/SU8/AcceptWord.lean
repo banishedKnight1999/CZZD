@@ -34,7 +34,7 @@ theorem decodeAt_write (hp : 1 ≤ p) (w : Code p) :
 
 def agrees (R : Input) (a b : List Bool) (w : Code p) :=
   let v := computed R w
-  decide (a = serialize w ∧ b.length = 44 ∧ unsigned b = v ∧ v < 2^44)
+  decide (a = serialize w ∧ b.length = 44 ∧ unsigned b = v ∧ 1000*v < 263*2^44)
 
 def accept (p : ℕ) (R : Input) (a b : List Bool) : Bool :=
   match decodeAt p a with
@@ -44,7 +44,7 @@ def accept (p : ℕ) (R : Input) (a b : List Bool) : Bool :=
 theorem accept_iff (hp : 1 ≤ p) (R : Input) (a b : List Bool) :
     accept p R a b = true ↔
     ∃ w : Code p, a = write w ∧ b.length = 44 ∧
-      unsigned b = computed R w ∧ computed R w < 2^44 := by
+      unsigned b = computed R w ∧ 1000*computed R w < 263*2^44 := by
   constructor
   · rw [accept]
     split

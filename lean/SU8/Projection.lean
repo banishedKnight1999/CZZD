@@ -10,16 +10,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Real.Basic
 
-/-!
-# Appendix C.2 — recovery from a cubic multiplication matrix
-
-Normalize the cubic to be monic. The residue of the squared marker in
-the quotient by that cubic has coefficients r in ascending order.
-The proof uses the nonzero (2,0) entry of the adjugate and determinant zero.
-It does not assume that a common root exists, or that the other two cubic
-roots are simple. The construction works over any field. The sign test is
-stated over an ordered field.
--/
 namespace SU8.Projection
 open scoped Matrix
 variable {K : Type*} [Field K]
@@ -126,7 +116,6 @@ theorem adj_row (p r : Triple K) :
   simp [mult, cols, cof]
   constructor <;> ring
 
-/-- The coordinate specified by (D.16). -/
 def lift (p r : Triple K) :=
   (mult p r).adjugate 2 1 / (mult p r).adjugate 2 0
 
@@ -213,8 +202,6 @@ theorem minor_square_two (p r : Triple K) :
   simp [mult, cols, cof, shift, Matrix.det_fin_three]
   ring
 
-/-- A nonzero adjugate at a zero of the determinant forces precisely the
-cofactor needed in (D.16) to be nonzero. -/
 theorem denominator_ne_zero {p r : Triple K} (hd : (mult p r).det = 0)
     (hne : (mult p r).adjugate ≠ 0) : (mult p r).adjugate 2 0 ≠ 0 := by
   rw [(adj_row p r).1]
@@ -256,9 +243,6 @@ theorem denominator_of_simple {M : Matrix (Fin 3) (Fin 3) K[X]} {p r : Triple K}
   rw [det_first_variation,hm,h]
   simp
 
-/-- Theorem D.2, finite input-line inference after specialization.
-A polynomial matrix family (for instance with denominators cleared locally)
-is an explicit witness of simplicity. -/
 theorem unique_of_simple {M : Matrix (Fin 3) (Fin 3) K[X]} {p r : Triple K}
     {z : K} {P₀ P₁ q : K → K}
     (hm : (evalRingHom z).mapMatrix M = mult p r)
@@ -273,7 +257,6 @@ section Sampling
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- (D.6), quotient by the antipodal involution. -/
 def slope (x : K) := x - 1/x
 
 theorem slope_mono : StrictMonoOn (slope : K → K) (Set.Ioi 0) := by
@@ -296,8 +279,7 @@ theorem slope_relation {t : K} (ht : t ≠ 0) :
     ring
 
 omit [IsStrictOrderedRing K] in
-/-- Proposition D.1 trial budget. A set of 442 distinct trial ratios always
-contains 295 legal nodes and three disjoint legal check nodes. -/
+
 theorem sampling_budget (trials : Finset K) (count : trials.card = 442)
     (R : K[X]) (hne : R ≠ 0) (hd : R.natDegree ≤ 144) :
     ∃ nodes extra : Finset K, nodes.card = 295 ∧ extra.card = 3 ∧

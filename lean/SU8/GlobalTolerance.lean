@@ -16,19 +16,19 @@ variable {p d e : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]
 open scoped Matrix.L2OpNorm
 
 theorem budget_total (h : 1 ≤ p) :
-    geometricBound p + eta p / 32 + eta p / 4096 + 1170/grid p + 1/scale p <
-      0.294 * eta p := by
+    geometricBound p + eta p / 65536 + eta p / 4096 + 1170/grid p + 1/scale p <
+      0.263 * eta p := by
   rw [show 1170 / grid p = 1170 * (1/grid p) by ring, inv_grid,inv_scale]
   linarith only [direct_rounding_bound p h,eta_pos p]
 
 theorem strong_verifier {R : Reply.Input} {U V X W : Mat8}
     (hp : 1 ≤ p) (h : ‖Reply.asMatrix R-U‖ ≤ 1/2^(p+37))
-    (a : F (V-U) < eta p / 4096) (b : F (X-V) < eta p / 32)
+    (a : F (V-U) < eta p / 4096) (b : F (X-V) < eta p / 65536)
     (c : F (W-X) ≤ geometricBound p) :
     let r := Encoding.bound p (Reply.asMatrix R) W
-    ‖W-U‖ ≤ r ∧ r < 0.294 * eta p ∧ r < eta p := by
+    ‖W-U‖ ≤ r ∧ r < 0.263 * eta p ∧ r < eta p := by
   obtain ⟨lo,hi⟩ := verifier p _ _ W h
-  have g : Encoding.bound p (Reply.asMatrix R) W < 0.294 * eta p := by
+  have g : Encoding.bound p (Reply.asMatrix R) W < 0.263 * eta p := by
     linarith only [a,b,c,F_tri W X V,F_tri W V U,hi,budget_total hp]
   exact ⟨lo,g,by linarith only [g,eta_pos p]⟩
 

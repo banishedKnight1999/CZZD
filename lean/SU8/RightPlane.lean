@@ -1,11 +1,5 @@
 import SU8.RightPlaneParity
 
-/-! # From (9.7) to the plane in (9.8)
-A direction is a traceless Hermitian matrix of determinant −1.
-Orthogonality is the vanishing trace of a product.  The second vector
-may vanish; the normal and the correlation axis always have unit length.
--/
-
 open Matrix SU8.Word SU8.Cartan SU8.Fiber SU8.Marker SU8.Selection
 open SU8.LeftBorder SU8.RightLayers SU8.CenterBridge
 open scoped ComplexConjugate Kronecker

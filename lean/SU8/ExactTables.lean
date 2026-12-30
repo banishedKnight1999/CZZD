@@ -1,7 +1,7 @@
 import SU8.FourthAnchor
 import SU8.IntegralProjections
 
-/-! Algorithm 1, coefficient tables. The only input coordinates are
+/-! Coefficient tables for the selection polynomial. The only input coordinates are
 the common denominator and the real and imaginary numerators of the
 proxy. Both interpolation and sign recovery use these coordinates. -/
 open Polynomial SU8.ProxySymbols SU8.ProxyResidue SU8.ProxyProgram

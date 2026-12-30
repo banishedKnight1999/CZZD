@@ -53,10 +53,10 @@ theorem selection {p : ℕ} {R : Mat8} (hex : ∃ w : Code p, Accept p R w) :
     rw [Equiv.apply_symm_apply]
     exact Finset.min'_le _ _ (mem _ hv)
 
-def header (p : ℕ) := 2 * Nat.log 2 (p+1) + 1
+def header (p : ℕ) := 2 * Nat.log 2 p + 1
 def bits (p : ℕ) := payload p + header p
 
-theorem bits_exact (p : ℕ) : bits p = 63*p + 569 + 2 * Nat.log 2 (p+1) := by
+theorem bits_exact (p : ℕ) : bits p = 63*p + 569 + 2 * Nat.log 2 p := by
   unfold bits payload header; ring
 
 def serialize (p : ℕ) (w : Code p) : Fin (2^payload p) :=
@@ -76,7 +76,7 @@ theorem sound {p : ℕ} {R U : Mat8} {w : Code p}
   exact ⟨b,hb,by rw [hb];exact (verifier p R U _ hin).1,by rw [hb]; exact h⟩
 
 /-- A single output from R works simultaneously for all promised targets.
-Theorem 2's bit-operation bound is a separate algorithmic question. -/
+The bit complexity is proved in TheoremTwoBit. -/
 theorem theorem2_accuracy (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1)
     (R U : Mat8) (hu : Uᴴ * U = 1) (hd : U.det = 1)
     (hin : ‖R-U‖ ≤ 1/2^(precision ε+37)) :
@@ -86,7 +86,7 @@ theorem theorem2_accuracy (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1)
       (b:ℝ) = bound p R (output w) ∧ ‖output w-U‖ ≤ (b:ℝ) ∧
       (b:ℝ) < eta p ∧ eta p ≤ ε ∧
       (∀ V : Mat8, ‖R-V‖ ≤ 1/2^(p+37) → ‖output w-V‖ ≤ (b:ℝ)) ∧
-      bits p = 63*p + 569 + 2*Nat.log 2 (p+1) := by
+      bits p = 63*p + 569 + 2*Nat.log 2 p := by
   obtain ⟨hp,he,_⟩ := precision_bounds h0 h1
   obtain ⟨w,hs,ha,_⟩ := selection (complete hp R U hu hd hin)
   obtain ⟨b,hb,le,lt⟩ := sound hin ha

@@ -9,7 +9,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Data.Real.Archimedean
 
 /-!
-# Direct stereographic encoding and the QIS63 error certificate
+# Direct stereographic encoding and the CZZD error certificate
 
 The constants are exact rationals. The entrywise computations use 128 real
 coordinates for the real and imaginary parts of an 8 × 8 matrix.
@@ -50,7 +50,7 @@ theorem inv_scale (p : ℕ) : 1 / scale p = eta p / 2^17 := by
   unfold scale eta
   rw [pow_add, div_div]
 
-/-- Upper bounds for the five real square roots in (10.4). -/
+/-- Upper bounds for the five real square roots for the rounding bound. -/
 theorem block_constant :
     Real.sqrt 8 * (4 * Real.sqrt 7 + Real.sqrt 6 + Real.sqrt 8 +
       2 * Real.sqrt 5 + Real.sqrt 11) < 0.26181 * 255.5 := by
@@ -66,14 +66,14 @@ def geometricBound (p : ℕ) : ℝ :=
   Real.sqrt 8 / denom p * (4 * Real.sqrt 7 + Real.sqrt 6 + Real.sqrt 8 +
       2 * Real.sqrt 5 + Real.sqrt 11)
 
-/-- (10.4) after the geometric estimate by the sum of the nine block speeds. -/
+/-- The rounding bound after the geometric estimate by the sum of the nine block speeds. -/
 theorem direct_rounding_bound (p : ℕ) (hp : 1 ≤ p) :
     geometricBound p < 0.26181 * eta p := by
   unfold geometricBound
   rw [div_mul_eq_mul_div, div_lt_iff₀ (denom_pos p)]
   linarith only [block_constant, denom_eta p hp]
 
-/-- The ceiling in (10.5) is the least natural number passing a squared test. -/
+/-- The ceiling in the verifier is the least natural number passing a squared test. -/
 theorem ceiling_test {s E : ℝ} (hs : 0 ≤ s) (hE : 0 ≤ E) (k : ℕ) :
     ⌈s * Real.sqrt E⌉₊ ≤ k ↔ s ^ 2 * E ≤ (k:ℝ) ^ 2 := by
   rw [Nat.ceil_le, ← sq_le_sq₀ (by positivity : 0 ≤ s * Real.sqrt E)
@@ -124,7 +124,7 @@ theorem frob_tri (x y z : Entries) : frob x z ≤ frob x y + frob y z := by
   rw [add_sq, hs, hs, hs, he]
   linarith
 
-/-- The 128-component grid budget in §10.4. The hypothesis allows either tie rule. -/
+/-- The 128-component grid budget. The hypothesis allows either tie rule. -/
 theorem grid_error (p : ℕ) (A R : Entries)
     (h : ∀ i, |A i - R i| ≤ (1 / 2) / grid p) :
     frob A R ≤ 12 / grid p := by
@@ -179,28 +179,25 @@ theorem input_constants (p : ℕ) :
   · unfold eta
     rw [pow_add, div_div]
 
-/-- The geometric bound on the nine blocks and the error in (10.1)
+/-- The geometric bound on the nine blocks and the input error
 are supplied by the structural part of the synthesis. -/
 theorem assembled_error (p : ℕ) (hp : 1 ≤ p) (W Wstar U : Entries)
-    (hpre : frob Wstar U < (1/4096 + 1/32) * eta p)
+    (hpre : frob Wstar U < (1/4096 + 1/65536) * eta p)
     (hpost : frob W Wstar ≤ geometricBound p) :
-    frob W U < (1/4096 + 1/32 + 0.26181) * eta p := by
+    frob W U < (1/4096 + 1/65536 + 0.26181) * eta p := by
   have h := hpost.trans_lt (direct_rounding_bound p hp)
   linarith only [frob_tri W Wstar U, h, hpre]
 
-/-- (10.6) and both verifier inequalities. The geometric estimate (first
-inequality in 10.4), upstream approximation (10.1), certified input radius,
-nearest grid error and norm laws are explicit hypotheses. No success or
-acceptance hypothesis appears. The output includes the (1.4) error bound. -/
+/-- The integer certificate controls the operator error for every admissible input. -/
 theorem single_frame_budget {op : Entries → Entries → ℝ} (H : OpLaws op)
     (p : ℕ) (hp : 1 ≤ p) (ε : ℝ) (hε : eta p ≤ ε)
     (W Wstar U R A : Entries) (ρ : ℝ)
     (hρ : ρ ≤ 1 / 2^(p+37)) (hR : op R U ≤ ρ)
     (hg : ∀ i, |A i - R i| ≤ (1/2) / grid p)
-    (hpre : frob Wstar U < (1/4096 + 1/32) * eta p)
+    (hpre : frob Wstar U < (1/4096 + 1/65536) * eta p)
     (hpost : frob W Wstar ≤ geometricBound p) :
     let b := certificate p (energy W A)
-    op W U ≤ b ∧ b < 0.294 * eta p ∧ b < ε ∧
+    op W U ≤ b ∧ b < 0.263 * eta p ∧ b < ε ∧
     b ≤ 3 * eta p / 4 ∧ frob W R ≤ 3 * eta p / 4 - ρ := by
   dsimp only
   have he := eta_pos p
@@ -220,7 +217,7 @@ theorem single_frame_budget {op : Entries → Entries → ℝ} (H : OpLaws op)
   rw [inv_scale, (input_constants p).1] at hupper
   rw [(input_constants p).1] at hUA
   rw [(input_constants p).2] at hUR hρ
-  have hb : certificate p (energy W A) < 0.294 * eta p := by
+  have hb : certificate p (energy W A) < 0.263 * eta p := by
     linarith only [he, hw, hUA, hupper, frob_tri W U A]
   refine ⟨certificate_sound H p W A U hA, hb, ?_, ?_, ?_⟩
   · linarith only [he, hb, hε]
@@ -256,7 +253,7 @@ theorem nearest_in_range (n : ℤ) (x : ℝ) (h : |x| ≤ (n:ℝ)) :
       linarith
     exact Int.lt_add_one_iff.mp ht
 
-/-- The integer range with its excluded negative code in (10.3). -/
+/-- The integer range with its excluded negative code in the encoding. -/
 theorem field_range (p : ℕ) (u : ℝ) (h : |u| ≤ 1) :
     -((2:ℤ)^(p+8)-1) ≤ nearest (denom p*u) ∧
     nearest (denom p*u) ≤ (2:ℤ)^(p+8)-1 := by
@@ -265,7 +262,7 @@ theorem field_range (p : ℕ) (u : ℝ) (h : |u| ≤ 1) :
   push_cast
   exact (mul_le_mul_of_nonneg_left h (denom_pos p).le).trans (by rw [mul_one]; rfl)
 
-/-- The inverse stereographic expression in (10.3) has squared length one.
+/-- The inverse stereographic expression in the encoding has squared length one.
 This holds for any number of coordinates, before imposing legal field bounds. -/
 theorem chart_unit {d : ℕ} (t : Fin d → ℝ) (N : ℝ) (hN : 0 < N) :
     let r := ∑ j, (t j)^2
@@ -340,7 +337,7 @@ theorem chart_tangent_identity {d : ℕ} (u v : Fin d → ℝ) :
   field_simp
   ring
 
-/-- The chart speed bound used in §10.3, uniformly at every point of
+/-- The chart speed bound, uniformly at every point of
 the segment (in fact at any base point), including points on the equator. -/
 theorem chart_speed_bound {d : ℕ} (p : ℕ) (u base : Fin d → ℝ) :
     tangentSq base (fun i => (nearest (denom p * u i) : ℝ) / denom p - u i) ≤
@@ -357,7 +354,7 @@ theorem chart_speed_bound {d : ℕ} (p : ℕ) (u base : Fin d → ℝ) :
 def blockDimension : Fin 9 → ℝ := ![7,7,7,6,7,8,5,5,11]
 
 /-- Aggregate nine bounds on squared block speeds into the exact constant
-in the middle expression of (10.4). No bound on a condition number is needed. -/
+in the nine-row estimate. -/
 theorem sum_block_speeds (p : ℕ) (length : Fin 9 → ℝ)
     (hs : ∀ i, length i ^ 2 ≤ 8 * blockDimension i / denom p ^ 2) :
     ∑ i, length i ≤ geometricBound p := by
@@ -400,22 +397,17 @@ theorem telescoping (X : ℕ → Entries) (n : ℕ) :
     rw [Fin.sum_univ_castSucc]
     exact (frob_tri (X 0) (X n) (X (n+1))).trans (add_le_add ih (le_refl _))
 
-/-- A second interface to (1.4) using individual block replacement bounds.
-X 0 is the rounded word and X 9 the unrounded one.
-The path is an input, as are the proxy and perturbation estimates and
-the nine squared Frobenius increments supplied by circuit geometry.
-The grid hypothesis permits any choice among closest points. -/
 theorem single_frame_from_steps {op : Entries → Entries → ℝ} (H : OpLaws op)
     (p : ℕ) (hp : 1 ≤ p) (ε : ℝ) (hε : eta p ≤ ε)
     (X : ℕ → Entries) (Ustar U R A : Entries) (ρ : ℝ)
     (hρ : ρ ≤ 1 / 2^(p+37)) (hR : op R U ≤ ρ)
     (hgrid : ∀ i, ∀ z : ℤ, |A i - R i| ≤ |(z:ℝ) / grid p - R i|)
     (hproxy : frob Ustar U < eta p / 4096)
-    (hperturb : frob (X 9) Ustar ≤ eta p / 32)
+    (hperturb : frob (X 9) Ustar ≤ eta p / 65536)
     (hstep : ∀ i : Fin 9, frob (X i.val) (X (i.val+1)) ^ 2 ≤
       8 * blockDimension i / denom p ^ 2) :
     let b := certificate p (energy (X 0) A)
-    op (X 0) U ≤ b ∧ b < 0.294 * eta p ∧ b < ε ∧
+    op (X 0) U ≤ b ∧ b < 0.263 * eta p ∧ b < ε ∧
     b ≤ 3 * eta p / 4 ∧ frob (X 0) R ≤ 3 * eta p / 4 - ρ := by
   apply single_frame_budget H p hp ε hε (X 0) (X 9) U R A ρ hρ hR
   · exact fun i => grid_step p _ _ (hgrid i)

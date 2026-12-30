@@ -1,7 +1,7 @@
 import SU8.GramDrop
 import Mathlib.RingTheory.PowerSeries.Order
 
-/-! Appendix C.2. Work with the Taylor series of each branch. All
+/-! Work with the Taylor series of each branch. All
 order comparisons are exact, including the change of local coordinate
 from z to a square root. No analytic approximation is used. -/
 open Matrix PowerSeries SU8.GramDrop

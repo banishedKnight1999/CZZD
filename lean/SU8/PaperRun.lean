@@ -2,7 +2,7 @@ import SU8.ProxyProgram
 import SU8.UniformOffsets
 import SU8.InputCost
 
-/-! Composition for Algorithm 1. The projection identities and the disk
+/-! Selection by isolating real roots. The projection identities and the disk
 isolator interface are explicit. The charge covers conversion, the
 coefficient formulas and the adaptive scan. -/
 open SU8.ProxyProgram SU8.PolynomialProgram SU8.Reply SU8.SourceForms
@@ -53,7 +53,7 @@ theorem theorem2_checked (hp : 1 ≤ p) (hu : FixedProxy.certified U)
     (∃ z t, selected (plan b) p R l = some t ∧ Accurate t z ∧
       First (V p R) (source (tables b p R)) z ∧
       0 < parameter z ∧ chart (parameter z) = z) ∧
-    Rounded p (asMatrix R) U (V p R) ∧ bits p = 63*p+569+2*Nat.log 2 (p+1) ∧
+    Rounded p (asMatrix R) U (V p R) ∧ bits p = 63*p+569+2*Nat.log 2 p ∧
     ∀ A e G L, metered b A e G L p R l ≤ BitCost.fast (bound b A e G) (e+1) (L+p+1) := by
   have ho : Offsets (tables b p R) :=
     SourceForms.specialize hg (MvPolynomial.eval (vector p R))

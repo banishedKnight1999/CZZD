@@ -1,6 +1,5 @@
 import SU8.Sectors
 
-/-! Matrix synthesis of the outer three-edge layer in §7.18. -/
 open Matrix SU8.Fiber SU8.Word SU8.Reconstruct SU8.CenterBridge
 open scoped ComplexConjugate Kronecker
 noncomputable section
@@ -26,7 +25,6 @@ theorem blk_mul (a b c d : M) :
     ext i j; fin_cases i <;> fin_cases j <;> simp [pone,Matrix.mul_apply,Fin.sum_univ_two]
   simp only [blk,Matrix.add_mul,Matrix.mul_add,← mul_kronecker_mul,
     h00,h01,h10,h11,zero_kronecker,zero_add,add_zero]
-
 
 theorem blk_z (v : Circle) (F : M) :
     rotZ v ⊗ₖ F = blk (v.val • F) (conj v.val • F) := by

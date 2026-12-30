@@ -1,12 +1,6 @@
 import SU8.RightPlaneTrace
 import SU8.RightDiag
 
-/-! # Explicit parity coordinates for (9.8)
-
-In computational coordinates a Cartan factor with no ZZ term has two
-parity blocks with real diagonal and purely imaginary off-diagonal.
-Their action on an equatorial input makes the two orthogonal axes explicit.
--/
 open Matrix SU8.Word SU8.Cartan SU8.Fiber SU8.Marker SU8.Selection
 open SU8.LeftBorder SU8.RightLayers
 open scoped ComplexConjugate Kronecker

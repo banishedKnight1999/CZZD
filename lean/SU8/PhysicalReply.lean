@@ -26,7 +26,7 @@ def Verified (p : ℕ) (s : Strs) (R : Input) (U : Proxy.M 7) :=
     let b := readCertificate p s.2
     b = IntegerVerifier.check R w ∧ W ∈ SU (Fin 8) ∧ QMat W ∧
     Certifies p (asMatrix R) U w ∧ ‖W-U‖ ≤ (b:ℝ) ∧
-    (b:ℝ) < 0.294 * eta p ∧ (b:ℝ) < eta p ∧
+    (b:ℝ) < 0.263 * eta p ∧ (b:ℝ) < eta p ∧
     (∀ T : Mat8, ‖asMatrix R - T‖ ≤ 1/2^(p+37) → ‖W-T‖ ≤ (b:ℝ))
 
 theorem reply (d : Samples) (U : Proxy.M 7) (c : Correct d U) :

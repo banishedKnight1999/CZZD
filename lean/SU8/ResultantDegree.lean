@@ -1,6 +1,6 @@
 import SU8.Elimination
 
-/-! Weighted bounds of Appendix C.2 in the variable z. A zero
+/-! Weighted bounds in the variable z. A zero
 coefficient or cancellation can only reduce the degree. -/
 open Polynomial Finset Matrix SU8.Elimination
 noncomputable section

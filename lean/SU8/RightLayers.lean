@@ -2,7 +2,6 @@ import SU8.RightDef
 import SU8.CenterBridge
 import SU8.QuatLift
 
-/-! The regular right branch of §9, in moving spectator coordinates. -/
 open Matrix SU8.Fiber SU8.Word SU8.Cartan SU8.Reconstruct SU8.CenterBridge
 open scoped Kronecker ComplexConjugate
 noncomputable section

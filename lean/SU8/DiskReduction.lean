@@ -28,7 +28,7 @@ theorem from_disks (ε : ℝ) (h₀ : 0 < ε) (h₁ : ε < 1)
       (r:ℝ) = Encoding.bound p (asMatrix R) (output w) ∧
       ‖output w - U‖ ≤ (r:ℝ) ∧ (r:ℝ) < eta p ∧ eta p ≤ ε ∧
       ∀ T : Mat8, ‖asMatrix R-T‖ ≤ 1/2^(p+37) → ‖output w-T‖ ≤ (r:ℝ)) ∧
-    bits p = 63*p+569+2*Nat.log 2 (p+1) ∧
+    bits p = 63*p+569+2*Nat.log 2 p ∧
     (∀ A e G L, metered A e G L p R l ≤
       BitCost.fast (ExactTables.bound A e G) (e+1) (L+p+1)) ∧
     (∀ A e G L D, L ≤ D*p → metered A e G L p R l ≤

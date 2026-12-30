@@ -1,6 +1,6 @@
 import SU8.Selection
 import SU8.FiberPath
-/-! Assembly of §2 at the level of the rotated CSD. -/
+/-! Assembly at the level of the rotated CSD. -/
 open Matrix SU8.Fiber SU8.Marker SU8.Selection SU8.Compatibility
 open scoped ComplexConjugate
 noncomputable section
@@ -52,7 +52,6 @@ theorem reverse_out {H K J R : M4} (r : Rel H K J R) :
         Matrix.mul_one, mul_neg, ← Matrix.mul_assoc, show Rᴴ*R = 1 from r.1,
         Matrix.one_mul, neg_mul] at h
     rw [mul_neg,neg_mul,neg_neg,h]
-
 
 def Ang (u : Angles) : Fin 4 → ℝ := ![u.a,u.b,u.c,u.d]
 
@@ -210,7 +209,7 @@ theorem values_compact (L : FrameCover Z d) (E : Triple) : IsCompact (values d E
   rw [← hset]
   exact (graph_compact L).image cp
 
-/-- Conditional form of Theorem 1.1. The resulting relative matrix is
+/-- Choice of bases under the trace conditions. The resulting relative matrix is
 witnessed by an actual re-factorization of the rotated 8 × 8 matrix. -/
 theorem compatible_csd (bu : ZeroPrinciple revX revY)
     (L : FrameCover Z d) (E : Triple) :

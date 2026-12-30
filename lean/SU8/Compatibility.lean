@@ -1,6 +1,6 @@
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Complex.Basic
-/-! §2. X is the axis space. Y retains frames and relative matrices.
+/-! X is the axis space. Y retains frames and relative matrices.
 The product-of-spheres theorem and geometric data are hypotheses. -/
 open Set Metric
 noncomputable section
@@ -132,7 +132,6 @@ theorem compatible_axes
   obtain ⟨y,hy,fy⟩ := fibre_zero (conn x mx) cf overlap.1 overlap.2
   exact ⟨x,y,mx,hy,fy⟩
 
-/-- Compact closure in §§9 and 10. -/
 theorem coverage_from_approximation {K : Type*} [TopologicalSpace K] [CompactSpace K]
     (word : K → X) (cw : Continuous word)
     (approx : ∀ x : X, ∀ ε : ℝ, 0 < ε → ∃ u : K, dist x (word u) < ε) :

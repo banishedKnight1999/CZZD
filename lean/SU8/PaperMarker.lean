@@ -1,6 +1,6 @@
 import SU8.CubicAt
 
-/-! Appendix C.2. Form the squared equation before specializing z. -/
+/-! Form the squared equation before specializing z. -/
 open Polynomial Finset SU8.Elimination
 noncomputable section
 namespace SU8.PaperTests

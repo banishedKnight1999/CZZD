@@ -49,7 +49,6 @@ theorem first_pair {X Y : M4} (h₀ : pairGate X ∈ SU P) (h₁ : pairGate Y �
   obtain ⟨F₀,F₁,h0,h1,hs,hk⟩ := SymPair.symmetric_pair ha hb hc hd hr hm hq
   exact left_pair h₀ h₁ h0 h1 hs hk
 
-/-- Isolate the sector synthesis from the local factors of (7.12). -/
 theorem from_sectors (synthesize : ∀ (A : D) (e : Circle), A ∈ SU P →
       TripleLeft A ((y e ⊗ₖ (1:M)) * (Aᵀ)ᴴ))
     {X Y : M4} (h₀ : pairGate X ∈ SU P) (h₁ : pairGate Y ∈ SU P)

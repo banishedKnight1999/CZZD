@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
 /-!
-# Bit-cost lemmas for §§11–12
+# Bit-cost lemmas
 
 All costs are binary costs. Integer input data and interval endpoints are
 represented explicitly. A count oracle stands for a *certified* cumulative
@@ -41,7 +41,7 @@ theorem tiny_tail (x : ℝ) {h : ℕ} (hx : |x| * (2^h + 1) < 1)
     exact mul_le_mul_of_nonneg_left
       ((abs_add_le _ _).trans (add_le_add ha ht.le)) (abs_nonneg _)
 
-/-- §11.1. A nonzero real algebraic number cannot be confused with zero,
+/-- A nonzero real algebraic number cannot be confused with zero,
 even if the annihilator has a power of the variable as a factor. -/
 theorem root_gap {x : ℝ} {h : ℕ} {l : List ℤ} (p : presents h l x) (hx : x ≠ 0) :
     1 ≤ |x| * (2^h + 1) := by
@@ -228,7 +228,6 @@ theorem isolated_sign {x : ℝ} {h : ℕ} {l : List ℤ} (p : presents h l x)
     (classify m = 0 ↔ x = 0) :=
   exact_decision p _ (isolation_error p correct)
 
-
 /-- A fixed integer straight line program, with fan-out expanded. Rational
 pairs can be handled without division by keeping both coordinates. -/
 inductive Formula (ι : Type) where
@@ -330,7 +329,6 @@ theorem book_bound {x : ι → ℤ} {v : ℕ} (hv : 1 ≤ v) (hx : ∀ i, |x i| 
           (ih (fun f hf => h _ (List.mem_cons_of_mem a hf)))
     exact (aux _ hn).trans (Nat.mul_le_mul_right _ (by unfold weight;omega))
 
-
 /-- Polynomial and probe programs. The query variable is `none`.
 Entries may include the scale of the dyadic grid amongst the input
 integers, or its powers via formulae. -/
@@ -412,7 +410,7 @@ def slowBill (A : ℕ) (j : Job ι) (x : ι → ℤ) (k v : ℕ) :=
   (trace j x k v).2.length *
     ((j.probe.map (bill t u)).sum + (8*m+4)*t (m*u+2))
 
-/-- Uses the external univariate tariff of (11.3), with two extra bits
+/-- Uses the univariate operation bound, with two extra bits
 in the requested precision and in coefficient storage. -/
 def msw (n τ κ : ℕ) := n^3 + n^2*τ + n*κ
 
@@ -457,7 +455,6 @@ theorem fast_bound (A e : ℕ) (j : Job ι) {v : ℕ} (hv : 1 ≤ v) :
     _ ≤ (d+2) * fast (A*C*(Nat.log 2 C+2)^e) e v :=
       Nat.mul_le_mul_left _ (fast_scale A e hC hv)
     _ = _ := by change _ = fast ((d+2)* (A*C*(Nat.log 2 C+2)^e)) e v; unfold fast;ring
-
 
 def slowSize (A : ℕ) (j : Job ι) :=
   let d := weight j.coefficients
@@ -523,7 +520,6 @@ theorem execute {x : ι → ℤ} {v : ℕ} (hv : 1 ≤ v) (hx : ∀ i, |x i| ≤
   have p : presents (weight j.coefficients*v) (j.coefficients.map (run x)) y :=
     ⟨(book_bound hv hx (tariff:=id) monotone_id j.coefficients).2.1,hc.1,hc.2.1⟩
   exact ⟨isolation_error p hc.2.2,isolated_sign p hc.2.2⟩
-
 
 /-! ## Height propagation through algebraic extensions
 
@@ -623,7 +619,6 @@ theorem scaled_inverse {d : R} (hy : IsIntegral R (algebraMap R B d * y))
   exact (isIntegral_algebraMap.mul (integral_eval hy _)).neg
 
 end Tower
-
 
 abbrev Symbols (ι : Type) := MvPolynomial ι ℤ
 
@@ -725,7 +720,6 @@ theorem chain_height {B : Type} [CommRing B] [Algebra (Symbols ι) B]
     rw [← RingHom.comp_apply,hσ] at h
     exact h
 
-
 section Closure
 variable {R B : Type} [CommRing R] [CommRing B] [Algebra R B]
 
@@ -798,7 +792,6 @@ theorem strip {F : Type} [Field F] [Algebra R F] (z : F) (hz : z ≠ 0)
       · exact ⟨0,Nat.zero_le _,hq,he⟩
   exact general p hp (by rw [hm.leadingCoeff,map_one];exact one_ne_zero)
 end Closure
-
 
 /-! ## Branch order and aggregate bounds -/
 
@@ -897,7 +890,6 @@ theorem request_bound (A e p B F core setup : ℕ)
   have hl := hc.trans (fast_mono F e (by omega : p+1 ≤ B+p+1))
   exact (Nat.add_le_add hs hl).trans (le_of_eq (by unfold fast;ring))
 
-
 /-! ## A fully instantiated algebraic operation
 
 An explicit positive square-root gate, allowing a zero radicand. A repeated
@@ -968,7 +960,6 @@ theorem radical_certified {x : ι → ℤ} {v : ℕ} {i j s : ι} (ha : 0 ≤ x 
       simp only [w,radical] at he h
       rw [he]
       exact h
-
 
 theorem radical_end_to_end {x : ι → ℤ} {v : ℕ} (hv : 1 ≤ v)
     (hx : ∀ i, |x i| ≤ 2^v) {i j s : ι} (ha : 0 ≤ x i)
@@ -1051,8 +1042,6 @@ theorem multiplication_tariff {w a b : ℕ} (hw : 1 ≤ w) (ha : a < 2^w) (hb : 
     (binaryMul w w a b).1 = a*b ∧ (binaryMul w w a b).2 ≤ school 4 w := by
   obtain ⟨h1,h2⟩ := binaryMul_correct ha hb
   exact ⟨h1,h2.trans (by unfold school;nlinarith)⟩
-
-
 
 /-- A quantitative interval guard for division. The factor is at most
 2^(3*h+5); this bound remains valid for targets arbitrarily close to the

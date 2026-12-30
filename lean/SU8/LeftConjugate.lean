@@ -94,8 +94,6 @@ theorem undo_spin {X Y F H : Pair} (hx : X ∈ SU P) (hf : F ∈ SU P)
     show (Xᵀ)ᴴ * Xᵀ = 1 from ht,Matrix.one_mul,
     ← Matrix.mul_assoc,(un_of_su hf).right,Matrix.one_mul]
 
-/-- Matrix identity (7.11). The second axis meridian may depend on the
-diagonal phase. No nondegeneracy conditions are needed. -/
 theorem conjugate_pair {Q₀ Q₁ : Pair} {F₀ F₁ : Single}
     (h₀ : Q₀ ∈ SU P) (h₁ : Q₁ ∈ SU P) (hf : F₀ ∈ SU B) (hg : F₁ ∈ SU B)
     (hs : let K := J * Q₀ᵀ * (F₀ ⊗ₖ F₁)ᴴ * Q₁
@@ -115,7 +113,6 @@ theorem conjugate_pair {Q₀ Q₁ : Pair} {F₀ F₁ : Single}
   exact ⟨ξ,r,t,a,_,_,(axis_end ha p).1,(axis_end hb q).1,
     (axis_end ha p).2,(axis_end hb q).2,hy⟩
 
-/-- Matrix identity (7.12) with explicit boundary coordinates. -/
 theorem left_pair {Q₀ Q₁ : Pair} {F₀ F₁ : Single}
     (h₀ : Q₀ ∈ SU P) (h₁ : Q₁ ∈ SU P) (hf : F₀ ∈ SU B) (hg : F₁ ∈ SU B)
     (hgs : F₁ᵀ = F₁)

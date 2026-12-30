@@ -2,7 +2,7 @@ import SU8.PhysicalParameters
 import SU8.CenterBridge
 
 /-!
-The physical schedule of Theorem 10.1, independent of the recursive
+The physical schedule of Theorem 1, independent of the recursive
 word evaluator. Each ZZ matrix is given on the computational basis;
 the fixed positive angle at time six is explicit. The two omitted
 interactions do not appear in the matrix product.

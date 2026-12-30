@@ -38,7 +38,7 @@ theorem parameters_exact (d : Samples) : decode (parameters d) = revisedGate d :
 
 theorem parameters_bound (d : Samples) :
     Encoding.F ((decode (parameters d)).submatrix PhysicalAudit.index.symm PhysicalAudit.index.symm -
-      target d) < Budget.eta (digits d) / 32 := by
+      target d) < Budget.eta (digits d) / 65536 := by
   rw [parameters_exact]
   exact gate_bound d
 

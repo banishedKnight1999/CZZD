@@ -1,6 +1,6 @@
 import SU8.BranchOrders
 
-/-! Appendix C.2, rank drop. A change of basis with first column v
+/-! rank drop. A change of basis with first column v
 makes the first row and column multiples of x. The top left entry
 is a multiple of x². This also covers the lower-rank case. -/
 open Matrix

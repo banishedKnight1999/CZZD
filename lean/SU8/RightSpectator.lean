@@ -52,7 +52,6 @@ theorem s_z (d : Circle) :
   fin_cases a <;> fin_cases b <;>
     simp [sectors,rotZ,pzero,pone,pick,Complex.star_def,mul_comm]
 
-
 def sumIso : P ≃ (B ⊕ B) where
   toFun x := if x.2 = 0 then .inl x.1 else .inr x.1
   invFun := Sum.elim (fun i => (i,0)) (fun i => (i,1))
@@ -84,7 +83,6 @@ theorem sector_split {U V : Single} (h : sectors U V ∈ SU P) :
       _ = _ := by rw [conj_unit,one_mul,one_mul]
   obtain ⟨D,hf,hi⟩ := extract hv hg
   exact ⟨w,C,D,hc,hf,he,hi⟩
-
 
 theorem diag_central {X : Single} {e : B → ℂ} (hd : e 0 ≠ e 1)
     (hc : X * diagonal e = diagonal e * X) {i j : B} (h : i ≠ j) : X i j = 0 := by
@@ -127,7 +125,6 @@ theorem common_base {K : Pair} {G : Single} (hh : Gᴴ=G) (hn : ¬ Sc G)
   ext ⟨a,b⟩ ⟨c,d⟩
   fin_cases b <;> fin_cases d <;> simp [slc,sectors,pzero,pone,h01,h10]
 
-
 theorem diag_bar {X : Single} (hx : X ∈ SU B) : X 1 1 = conj (X 0 0) :=
   congrArg (fun W : Single => W 1 1) (spin_form hx)
 
@@ -160,7 +157,6 @@ theorem minus_z {l : Layer} (hl : l.x = oneC) (z : Circle) :
   simp only [Layer.neg,hl,← z_adjoint,rotZ_one,conjTranspose_one,← Matrix.mul_assoc,
     ← mul_kronecker_mul,Matrix.mul_one,Matrix.one_mul]
 
-
 theorem commute (A B' : Single) :
     ((1:Single) ⊗ₖ B') * (A ⊗ₖ (1:Single)) = (A ⊗ₖ (1:Single)) * ((1:Single) ⊗ₖ B') := by
   simp [← mul_kronecker_mul]
@@ -176,8 +172,6 @@ theorem prep_change {l : Layer} (hl : l.x = oneC) (L : Single) (H : Pair) (z : C
   simp only [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc ((1:Single) ⊗ₖ Lᴴ),commute,Matrix.mul_assoc,commute (rotZ z) L]
 
-/-- A single right layer reaches a pair of isospectral SU(2) sectors
-after separating off reciprocal scalar phases (9.2)–(9.3). -/
 theorem balanced {H : Pair} (hu : H ∈ SU P) (hg : RightAlignment.good H) :
     ∃ (l : Layer) (L : Single) (w : Circle) (U V : Single),
       L ∈ SU B ∧ U ∈ SU B ∧ V ∈ SU B ∧ U.trace = V.trace ∧

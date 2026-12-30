@@ -1,6 +1,6 @@
 import SU8.Elimination
 
-/-! Appendix C.2. Clear all leading-coefficient denominators at once.
+/-! Clear all leading-coefficient denominators at once.
 The three entries in Elimination.row j represent c^j reduced by the cubic,
 multiplied by the common power lambda^(m+2). -/
 open Matrix Finset SU8.Elimination

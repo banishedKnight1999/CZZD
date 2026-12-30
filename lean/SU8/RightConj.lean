@@ -53,7 +53,6 @@ theorem conjugates {A D U V : Single} {a : Circle} (ha : A ∈ SU B) (hd : D ∈
     ← Matrix.mul_assoc Dᴴ D,show Dᴴ*D=1 from uu hd,Matrix.one_mul,
     ← Matrix.mul_assoc (rotZ t),z_comm,Matrix.mul_assoc]
 
-
 theorem z_split (t : Circle) :
     rotZ t = (t.val.re:ℂ) • rotZ oneC + (t.val.im:ℂ) • rotZ imaginary := by
   ext i j
@@ -83,8 +82,6 @@ theorem test_split (A D : Single) (X : Pair) (t : Circle) :
     trace_add,trace_smul,trace_smul]
   simp [mul_comm]
 
-/-- The free circle of intertwiners replaces normalizing a projected vector.
-No exceptional central case or spectral-gap assumption enters in (9.4). -/
 theorem choose_q {U V : Single} (hu : U ∈ SU B) (hv : V ∈ SU B)
     (ht : U.trace = V.trace) (X : Pair) :
     ∃ q : Single, q ∈ SU B ∧ q * U = V * q ∧ test X q = 0 := by
@@ -95,7 +92,6 @@ theorem choose_q {U V : Single} (hu : U ∈ SU B) (hv : V ∈ SU B)
   refine ⟨conjQ A D z,(SU B).mul_mem ((SU B).mul_mem hd (zu z)) (adj ha),
     conjugates ha hd ea ed z,?_⟩
   rw [test_split,hx,hy,he]
-
 
 theorem half_turn {q U V A : Single} {c : Circle}
     (ha : A ∈ SU B) (hq : cov A q = rotZ c * rotZ c) (he : q*U=V*q) :
@@ -131,7 +127,6 @@ theorem prep_half {q U V : Single} (hv : V ∈ SU B)
   rw [← show times c c = a from Subtype.ext hc,← rotZ_mul] at h
   have hh := half_turn ha h he
   exact ⟨A,_,c,ha,su_cov (zu c) (su_cov ha hv),h,turn w hh⟩
-
 
 theorem set_phase {T : Single} (ht : T ∈ SU B) (w : Circle) :
     ∃ (a b : Circle) (Q : Single), Q ∈ SU B ∧ Q.trace = 0 ∧

@@ -2,7 +2,7 @@ import SU8.IntegerSigns
 import SU8.GridProxy
 import SU8.FrameCertificate
 
-/-! Finite rational replies to Algorithm 1. The numerator and
+/-! Finite rational output. The numerator and
 denominator below are given by the integer formulas, including the
 row order, the determinant correction and the chosen grid. -/
 open Matrix SU8.Proxy SU8.Encoding SU8.FixedProxy SU8.PaperInput SU8.Compiler
