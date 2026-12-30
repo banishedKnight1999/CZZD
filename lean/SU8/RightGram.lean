@@ -99,6 +99,30 @@ theorem equiv_trace {t q k R : Col} {X Y U V : Col}
     trace_smul, smul_eq_mul]
   simp [trq,hd]
 
+theorem bare_formula (s u d t R : Col)
+    (hs : ∀ i, s i ≠ 0) (hu : dot s s = 1)
+    (hd : ∀ i j, i ≠ j → d i * u j - u i * d j ≠ 0)
+    (hp : ∃ S C κ, phaseLaw u d S C κ ∧ S^2+C^2=1)
+    (hr : R = cof s d) (hc : dot (scalarRow t) R = 0) :
+    let w := projected s u d
+    let r := quatW (normalize4 (shared s u d))
+    dot w w = 1 ∧ dot s w = 0 ∧ r ∈ SU B ∧
+      (let C := block (colX s w u d) (colY s w u d)
+       let D := block (colX s (-w) u d) (colY s (-w) u d)
+       (C*Cᴴ)*r = r*(Cᴴ*C) ∧ (D*Dᴴ)*r = r*(Dᴴ*D) ∧
+       (trace (quatW t * r*(Cᴴ*C - Dᴴ*D))).im = 0 ∧ Cᴴ*C ≠ Dᴴ*D) := by
+  let w := projected s u d
+  let q := normalize4 (shared s u d)
+  obtain ⟨hw,ho,hq,hX,hY,hk,hb⟩ := coords_formula s u d R hs hu hd hp hr
+  have h : tot (colX s w u d) (colY s w u d) = tot (colX s (-w) u d) (colY s (-w) u d) := by
+    simp only [tot,dot,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl;intro i _
+    simp only [colX,colY,Pi.neg_apply];ring
+  refine ⟨hw,ho,quatW_su hq,block_normal hX,block_normal hY,
+      equiv_trace h rfl hc hb,?_⟩
+  exact sub_ne_zero.mp ((gram_delta _ _ _ _ h).symm ▸
+    smul_ne_zero (neg_ne_zero.mpr Complex.I_ne_zero) (quat_nonzero hk))
+
 theorem bare (s u d t R : Col)
     (hs : ∀ i, s i ≠ 0) (hu : dot s s = 1)
     (hd : ∀ i j, i ≠ j → d i * u j - u i * d j ≠ 0)
@@ -109,14 +133,6 @@ theorem bare (s u d t R : Col)
        let D := block (colX s (-w) u d) (colY s (-w) u d)
        (C*Cᴴ)*r = r*(Cᴴ*C) ∧ (D*Dᴴ)*r = r*(Dᴴ*D) ∧
        (trace (quatW t * r*(Cᴴ*C - Dᴴ*D))).im = 0 ∧ Cᴴ*C ≠ Dᴴ*D) := by
-  obtain ⟨w,q,hw,ho,hq,hX,hY,hk,hb⟩ := coords s u d R hs hu hd hp hr
-  have h : tot (colX s w u d) (colY s w u d) = tot (colX s (-w) u d) (colY s (-w) u d) := by
-    simp only [tot,dot,← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl;intro i _
-    simp only [colX,colY,Pi.neg_apply];ring
-  refine ⟨w,quatW q,hw,ho,quatW_su hq,block_normal hX,block_normal hY,
-      equiv_trace h rfl hc hb,?_⟩
-  exact sub_ne_zero.mp ((gram_delta _ _ _ _ h).symm ▸
-    smul_ne_zero (neg_ne_zero.mpr Complex.I_ne_zero) (quat_nonzero hk))
+  exact ⟨_,_,bare_formula s u d t R hs hu hd hp hr hc⟩
 
 end SU8.RightAlignment

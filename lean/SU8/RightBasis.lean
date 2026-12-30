@@ -76,14 +76,12 @@ theorem entries (M : Single) :
   simp only [trace,Fin.sum_univ_two,Matrix.diag_apply,Matrix.mul_apply]
   simp [pauliZ,sub_eq_add_neg]
 
-theorem spectator (s w : Col) (hs : dot s s = 1) (hw : dot w w = 1) (ho : dot s w = 0) :
-    ∃ A : Single, A ∈ SU B ∧
+theorem spectator_of_axis (s w : Col) (hs : dot s s = 1) {A : Single} (hA : A ∈ SU B)
+    (he : cov A (Complex.I • (rowQ w * (rowQ s)ᴴ)) = pauliZ) :
       ∀ i, cov A (rowQ s * eqt i) 0 0 = (s i:ℂ) + (w i:ℂ)*Complex.I ∧
            cov A (rowQ s * eqt i) 1 1 = (s i:ℂ) + ((-w) i:ℂ)*Complex.I := by
   have hS := rowQ_su s hs
-  have hu : rowQ w * (rowQ s)ᴴ ∈ SU B := (SU B).mul_mem (rowQ_su w hw) (adj hS)
-  obtain ⟨A,hA,he⟩ := diagonal_pure hu (by rw [rowQ_pairing,ho];simp)
-  refine ⟨A,hA,fun i => ?_⟩
+  intro i
   let M := cov A (rowQ s * eqt i)
   have h1 := (entries M).1
   have h2 := (entries M).2
@@ -95,5 +93,13 @@ theorem spectator (s w : Col) (hs : dot s s = 1) (hw : dot w w = 1) (ho : dot s 
   constructor
   · linear_combination -h1/2 - h2/2
   · simp only [Pi.neg_apply,Complex.ofReal_neg];linear_combination -h1/2 + h2/2
+
+theorem spectator (s w : Col) (hs : dot s s = 1) (hw : dot w w = 1) (ho : dot s w = 0) :
+    ∃ A : Single, A ∈ SU B ∧
+      ∀ i, cov A (rowQ s * eqt i) 0 0 = (s i:ℂ) + (w i:ℂ)*Complex.I ∧
+           cov A (rowQ s * eqt i) 1 1 = (s i:ℂ) + ((-w) i:ℂ)*Complex.I := by
+  have hu : rowQ w * (rowQ s)ᴴ ∈ SU B := (SU B).mul_mem (rowQ_su w hw) (adj (rowQ_su s hs))
+  obtain ⟨A,hA,he⟩ := diagonal_pure hu (by rw [rowQ_pairing,ho];simp)
+  exact ⟨A,hA,spectator_of_axis _ _ hs hA he⟩
 
 end SU8.RightAlignment

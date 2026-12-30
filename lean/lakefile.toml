@@ -1,6 +1,7 @@
 name = "su8qis"
 version = "0.1.0"
 defaultTargets = ["SU8"]
+moreLeanArgs = ["-s65536"]
 
 [[require]]
 name = "mathlib"

@@ -62,16 +62,18 @@ theorem rephase_trace {p : ℂ} (hp : ‖p‖=1) {L M : Single} (hL : L ∈ SU B
     ← Matrix.mul_assoc,trace_mul_comm]
   simpa only [Matrix.mul_assoc] using h
 
-theorem regular_bare {X Y s t : Col}
+theorem regular_bare_formula {X Y s t : Col}
     (hs : ∀ i, s i ≠ 0) (hu : dot s s = 1)
     (hd : ∀ i j, i ≠ j → minor X Y i j ≠ 0)
-    (hp : ∃ κ, ∀ i, 2*X i*Y i = κ) :
-    ∃ w : Col, ∃ r : Single, dot w w = 1 ∧ dot s w = 0 ∧ r ∈ SU B ∧
+    (hp : ∃ κ, ∀ i, 2*X i*Y i = κ)
+    (a b : ℝ) (hc : a^2+b^2=1) (hR : dot (scalarRow t) (cof s (rd X Y a b)) = 0) :
+    let w := projected s (ru X Y a b) (rd X Y a b)
+    let r := quatW (normalize4 (shared s (ru X Y a b) (rd X Y a b)))
+    dot w w = 1 ∧ dot s w = 0 ∧ r ∈ SU B ∧
       (let C := raw s w X Y
        let D := raw s (-w) X Y
        C*Cᴴ*r=r*(Cᴴ*C) ∧ D*Dᴴ*r=r*(Dᴴ*D) ∧
        (trace (quatW t * r*(Cᴴ*C - Dᴴ*D))).im = 0 ∧ Cᴴ*C ≠ Dᴴ*D) := by
-  obtain ⟨a,b,hc,hR⟩ := root s X Y (scalarRow t)
   let u := ru X Y a b
   let d := rd X Y a b
   have hd' : ∀ i j, i ≠ j → d i*u j - u i*d j ≠ 0 := by
@@ -85,7 +87,9 @@ theorem regular_bare {X Y s t : Col}
     have h1 : a*u i+b*d i=X i := by unfold u d ru rd;linear_combination X i*hc
     have h2 : b*u i-a*d i=Y i := by unfold u d ru rd;linear_combination Y i*hc
     rw [h1,h2,hk])
-  obtain ⟨w,r,hw,ho,hr,hC,hD,hT,hg⟩ := bare s u d t _ hs hu hd' ⟨_,_,_,hp'⟩ rfl hR
+  let w := projected s u d
+  let r := quatW (normalize4 (shared s u d))
+  obtain ⟨hw,ho,hr,hC,hD,hT,hg⟩ := bare_formula s u d t _ hs hu hd' ⟨_,_,_,hp'⟩ rfl hR
   let p : ℂ := (a:ℂ)+(b:ℂ)*Complex.I
   have hn : conj p * p = 1 := by
     apply Complex.ext <;> simp [p,pow_two] <;> first | ring1 | (rw [← sq,← sq,hc])
@@ -95,20 +99,44 @@ theorem regular_bare {X Y s t : Col}
   have h2 (A : Single) : (p • A) * (p • A)ᴴ = A*Aᴴ := by
     rw [conjTranspose_smul,Matrix.smul_mul,Matrix.mul_smul,smul_smul,Complex.star_def,
       mul_comm p,hn,one_smul]
-  refine ⟨w,r,hw,ho,hr,?_⟩
+  refine ⟨hw,ho,hr,?_⟩
   dsimp only
   rw [raw_rot _ _ _ _ a b hc,raw_rot _ _ _ _ a b hc,h1,h1,h2,h2]
   exact ⟨hC,hD,hT,hg⟩
 
-theorem regular {s : Col} {R L M : Single} (hR : R ∈ SU B)
-    (hL : L ∈ SU B) (hM : M ∈ SU B) (hu : dot s s = 1)
-    (hs : ∀ i, s i ≠ 0) (x y z : S1)
-    (hd : ∀ i j, i ≠ j → minor (xr x y z) (yi x y z) i j ≠ 0) :
-    good (family s R L M x y z) := by
-  obtain ⟨t,_,ht⟩ := quatW_exists ((SU B).mul_mem hM hL)
-  obtain ⟨w,r,hw,ho,hr,hC,hD,hT,hg⟩ := regular_bare (t:=t) hs hu hd (phase_common x y z)
-  obtain ⟨A,hA,h⟩ := spectator s w hu hw ho
-  refine ⟨Rᴴ * A,L * r * M,(SU B).mul_mem (adj hR) hA,
+theorem regular_bare {X Y s t : Col}
+    (hs : ∀ i, s i ≠ 0) (hu : dot s s = 1)
+    (hd : ∀ i j, i ≠ j → minor X Y i j ≠ 0)
+    (hp : ∃ κ, ∀ i, 2*X i*Y i = κ) :
+    ∃ w : Col, ∃ r : Single, dot w w = 1 ∧ dot s w = 0 ∧ r ∈ SU B ∧
+      (let C := raw s w X Y
+       let D := raw s (-w) X Y
+       C*Cᴴ*r=r*(Cᴴ*C) ∧ D*Dᴴ*r=r*(Dᴴ*D) ∧
+       (trace (quatW t * r*(Cᴴ*C - Dᴴ*D))).im = 0 ∧ Cᴴ*C ≠ Dᴴ*D) := by
+  obtain ⟨a,b,hc,hR⟩ := root s X Y (scalarRow t)
+  exact ⟨_,_,regular_bare_formula hs hu hd hp a b hc hR⟩
+
+/-- The two witnesses of the alignment test, retained for gate extraction. -/
+def aligned (H : Pair) (A r : Single) : Prop :=
+  A ∈ SU B ∧ r ∈ SU B ∧
+    (let K := (Aᴴ ⊗ₖ (1:Single))*H*(A ⊗ₖ (1:Single))
+     let C := K.submatrix (Prod.mk (0:B)) (Prod.mk (0:B))
+     let D := K.submatrix (Prod.mk (1:B)) (Prod.mk (1:B))
+     (C*Cᴴ)*r = r*(Cᴴ*C) ∧ (D*Dᴴ)*r = r*(Dᴴ*D) ∧
+       (trace (r*(Cᴴ*C - Dᴴ*D))).im = 0 ∧ Cᴴ*C ≠ Dᴴ*D)
+
+theorem aligned_of_bare {s w t : Col} {R L M A r : Single}
+    (hR : R ∈ SU B) (hL : L ∈ SU B) (hM : M ∈ SU B) (ht : M * L = quatW t)
+    (x y z : S1) (hA : A ∈ SU B) (hr : r ∈ SU B)
+    (h : ∀ i, cov A (rowQ s * eqt i) 0 0 = (s i:ℂ) + (w i:ℂ)*Complex.I ∧
+           cov A (rowQ s * eqt i) 1 1 = (s i:ℂ) + ((-w) i:ℂ)*Complex.I)
+    (data : let C := raw s w (xr x y z) (yi x y z)
+            let D := raw s (-w) (xr x y z) (yi x y z)
+            C*Cᴴ*r=r*(Cᴴ*C) ∧ D*Dᴴ*r=r*(Dᴴ*D) ∧
+            (trace (quatW t * r*(Cᴴ*C - Dᴴ*D))).im = 0 ∧ Cᴴ*C ≠ Dᴴ*D) :
+    aligned (family s R L M x y z) (Rᴴ * A) (L * r * M) := by
+  obtain ⟨hC,hD,hT,hg⟩ := data
+  refine ⟨(SU B).mul_mem (adj hR) hA,
       (SU B).mul_mem ((SU B).mul_mem hL hr) hM,?_⟩
   dsimp only
   rw [gather hR 0 (fun i => (h i).1),gather hR 1 (w:=-w) (fun i => (h i).2)]
@@ -121,5 +149,15 @@ theorem regular {s : Col} {R L M : Single} (hR : R ∈ SU B)
   rw [← (cancel_phase hp hL hM _).1,← (cancel_phase hp hL hM _).1] at eG
   simp only [one_smul] at eC eD eT eG
   exact ⟨eC,eD,eT,eG⟩
+
+theorem regular {s : Col} {R L M : Single} (hR : R ∈ SU B)
+    (hL : L ∈ SU B) (hM : M ∈ SU B) (hu : dot s s = 1)
+    (hs : ∀ i, s i ≠ 0) (x y z : S1)
+    (hd : ∀ i j, i ≠ j → minor (xr x y z) (yi x y z) i j ≠ 0) :
+    good (family s R L M x y z) := by
+  obtain ⟨t,_,ht⟩ := quatW_exists ((SU B).mul_mem hM hL)
+  obtain ⟨w,r,hw,ho,hr,hC,hD,hT,hg⟩ := regular_bare (t:=t) hs hu hd (phase_common x y z)
+  obtain ⟨A,hA,h⟩ := spectator s w hu hw ho
+  exact ⟨_,_,aligned_of_bare hR hL hM ht x y z hA hr h ⟨hC,hD,hT,hg⟩⟩
 
 end SU8.RightAlignment

@@ -23,24 +23,36 @@ theorem normalize4_spec {v : Col} (h : v ≠ 0) :
   change dot v v / (norm4 v * norm4 v) = 1
   rw [← sq,norm4,Real.sq_sqrt hp.le,div_self hp.ne']
 
-theorem projection (s v : Col) (hs : dot s s = 1) (h : ∀ c, (∀ i, v i=s i*c) → False) :
-    ∃ w : Col, ∃ ℓ : ℝ, dot w w = 1 ∧ dot s w = 0 ∧
+/-- Coordinates of the orthogonal projection before normalization. -/
+def residual (s v : Col) : Col := fun i => v i - s i * dot s v
+
+theorem projection_formula (s v : Col) (hs : dot s s = 1) (h : ∀ c, (∀ i, v i=s i*c) → False) :
+    let w := normalize4 (residual s v)
+    let ℓ := norm4 (residual s v)
+    dot w w = 1 ∧ dot s w = 0 ∧
       ∀ i, v i = ℓ*w i + dot s v * s i := by
   let u : Col := fun i => v i - s i * dot s v
   have hu : u ≠ 0 := by
     intro hz
     exact h (dot s v) fun i => sub_eq_zero.mp (congrFun hz i)
   obtain ⟨hn,hw,he⟩ := normalize4_spec hu
-  refine ⟨normalize4 u,norm4 u,hw,?_,fun i => ?_⟩
-  · simp only [dot, normalize4, ← mul_div_assoc,← Finset.sum_div]
+  refine ⟨hw,?_,fun i => ?_⟩
+  · change dot s (normalize4 u) = 0
+    simp only [dot, normalize4, ← mul_div_assoc,← Finset.sum_div]
     have e : dot s u = 0 := by
       unfold u
       simp only [dot, mul_sub,← mul_assoc, Finset.sum_sub_distrib, ← Finset.sum_mul]
       change dot s v - dot s s * dot s v = 0
       rw [hs,one_mul,sub_self]
     rw [show ∑ i, s i * u i = 0 from e,zero_div]
-  · rw [← he]
+  · change v i = norm4 u * normalize4 u i + dot s v * s i
+    rw [← he]
     unfold u; ring
+
+theorem projection (s v : Col) (hs : dot s s = 1) (h : ∀ c, (∀ i, v i=s i*c) → False) :
+    ∃ w : Col, ∃ ℓ : ℝ, dot w w = 1 ∧ dot s w = 0 ∧
+      ∀ i, v i = ℓ*w i + dot s v * s i := by
+  exact ⟨_,_,projection_formula s v hs h⟩
 
 def cof (s d : Col) : Col :=
   ![s 0 * (d 1 * d 2 * d 3),s 1 * (d 0 * d 2 * d 3),
@@ -74,20 +86,45 @@ def combo (c d : ℝ) (x y : Col) : Col := fun i => c*x i+d*y i
 def minusGram (X Y U V : Col) : Col :=
   fun i => (kp X Y i - kp U V i)/2
 
+/-- The axis in the four coefficient coordinates, including its sign. -/
+def projected (s u d : Col) := normalize4 (residual s (weighted s u d))
+
+/-- The common vector Q before normalization in the two real planes. -/
+def shared (s u d : Col) : Col :=
+  let v := weighted s u d
+  let l := norm4 (residual s v)
+  let δ := d 0*d 1*d 2*d 3
+  fun i => (l^2-δ^2)*(s i*u i)-dot s v*(l*projected s u d i*u i-δ*s i*d i)
+
+theorem normalize_four (v : Col) : normalize4 (fun i => 4*v i) = normalize4 v := by
+  have n : dot (fun i => 4*v i) (fun i => 4*v i) = 4^2 * dot v v := by
+    simp only [dot,Finset.mul_sum]
+    apply Finset.sum_congr rfl; intro i _; ring
+  funext i
+  simp only [normalize4,norm4,n,Real.sqrt_mul (sq_nonneg _),
+    Real.sqrt_sq (show (0:ℝ) ≤ 4 by norm_num)]
+  rw [mul_div_mul_left _ _ (by norm_num : (4:ℝ) ≠ 0)]
+
 /-- The two common-plane coefficients and the Gram difference, in bare
 Cartan coordinates. All fixed local factors are restored afterwards. -/
-theorem coords (s u d R : Col)
+theorem coords_formula (s u d R : Col)
     (hs : ∀ i, s i ≠ 0) (hu : dot s s = 1)
     (hd : ∀ i j, i ≠ j → d i * u j - u i * d j ≠ 0)
     (hp : ∃ S C κ, phaseLaw u d S C κ ∧ S^2+C^2=1)
     (hr : R = cof s d) :
-    ∃ w q : Col, dot w w = 1 ∧ dot s w = 0 ∧ dot q q = 1 ∧
+    let w := projected s u d
+    let q := normalize4 (shared s u d)
+    dot w w = 1 ∧ dot s w = 0 ∧ dot q q = 1 ∧
       (let X := colX s w u d; let Y := colY s w u d
        let U := colX s (-w) u d; let V := colY s (-w) u d
        let k := minusGram X Y U V
        (∃ c e, q = combo c e X Y) ∧ (∃ c e, q = combo c e U V) ∧
        k ≠ 0 ∧ ∃ b, ∀ i, pureMul q k i = b * R i) := by
-  obtain ⟨w,l,hw,ho,he⟩ := projection s (weighted s u d) hu (not_radial s u d hs hd)
+  let w := projected s u d
+  let l := norm4 (residual s (weighted s u d))
+  obtain ⟨hw,ho,he⟩ := projection_formula s (weighted s u d) hu (not_radial s u d hs hd)
+  change dot w w = 1 at hw
+  change dot s w = 0 at ho
   let β := dot s (weighted s u d)
   let δ := d 0*d 1*d 2*d 3
   let A : Col := fun i => s i*u i
@@ -155,7 +192,11 @@ theorem coords (s u d R : Col)
     · exact E 2 3 1
     · exact E 3 1 2
   obtain ⟨hqn,hqu,_⟩ := normalize4_spec hn
-  refine ⟨w,normalize4 Q,hw,ho,hqu,⟨4*l*(l-δ)/norm4 Q,4*l*(-β)/norm4 Q,?_⟩,
+  have eq : normalize4 (shared s u d) = normalize4 Q := by
+    rw [← normalize_four (shared s u d)]
+    exact congrArg normalize4 (funext hQ).symm
+  rw [eq]
+  refine ⟨hw,ho,hqu,⟨4*l*(l-δ)/norm4 Q,4*l*(-β)/norm4 Q,?_⟩,
       ⟨4*l*(l+δ)/norm4 Q,4*l*β/norm4 Q,?_⟩,?_,?_⟩
   · funext i;unfold normalize4 combo;rw [hX];ring
   · funext i;unfold normalize4 combo;rw [hU];ring
@@ -170,5 +211,18 @@ theorem coords (s u d R : Col)
     unfold pureMul normalize4;rw [hval]
     rw [hq]
     fin_cases i <;> simp [fourQ] <;> ring
+
+theorem coords (s u d R : Col)
+    (hs : ∀ i, s i ≠ 0) (hu : dot s s = 1)
+    (hd : ∀ i j, i ≠ j → d i * u j - u i * d j ≠ 0)
+    (hp : ∃ S C κ, phaseLaw u d S C κ ∧ S^2+C^2=1)
+    (hr : R = cof s d) :
+    ∃ w q : Col, dot w w = 1 ∧ dot s w = 0 ∧ dot q q = 1 ∧
+      (let X := colX s w u d; let Y := colY s w u d
+       let U := colX s (-w) u d; let V := colY s (-w) u d
+       let k := minusGram X Y U V
+       (∃ c e, q = combo c e X Y) ∧ (∃ c e, q = combo c e U V) ∧
+       k ≠ 0 ∧ ∃ b, ∀ i, pureMul q k i = b * R i) := by
+  exact ⟨_,_,coords_formula s u d R hs hu hd hp hr⟩
 
 end SU8.RightAlignment

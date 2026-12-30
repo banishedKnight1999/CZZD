@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Real.Basic
 
 /-!
-# Appendix D — recovery from a cubic multiplication matrix
+# Appendix C.2 — recovery from a cubic multiplication matrix
 
 Normalize the cubic to be monic. The residue of the squared marker in
 the quotient by that cubic has coefficients r in ascending order.
@@ -189,7 +189,6 @@ theorem physical_iff [LinearOrder K] [IsStrictOrderedRing K]
   · intro h
     exact ⟨_,_,h,(signed_lift ha hd hr hn _ _).mpr ⟨rfl,rfl⟩⟩
 
-
 /-- For the cubic multiplication matrix the last cofactor row determines all rows. -/
 theorem adjugate_formula (p r : Triple K) :
     let h := cof r (shift p r)
@@ -233,7 +232,6 @@ theorem denominator_ne_zero {p r : Triple K} (hd : (mult p r).det = 0)
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-
 open Polynomial
 
 /-- Polynomial Jacobi formula, checked directly in dimension three. -/
@@ -270,7 +268,6 @@ theorem unique_of_simple {M : Matrix (Fin 3) (Fin 3) K[X]} {p r : Triple K}
   obtain ⟨hd,ha⟩ := denominator_of_simple hm hz hs
   exact ⟨lift p r, (unique_squared_solution ha hd hr _).mpr rfl,
     fun x h => (unique_squared_solution ha hd hr x).mp h⟩
-
 
 section Sampling
 
@@ -329,7 +326,7 @@ theorem sampling_budget (trials : Finset K) (count : trials.card = 442)
     obtain ⟨hs,hb'⟩ := Finset.mem_sdiff.mp (hg hx)
     exact ⟨hs,fun hz => hb' (Finset.mem_filter.mpr ⟨hs,hz⟩)⟩
 
-/-- (D.5), dehomogenized. Values are taken in a common scale and divided
+/-- Auxiliary interpolation on a set of slope nodes. Values are taken in a common scale and divided
 by the 294th powers of the nonzero homogeneous denominators. -/
 theorem projection_interpolation {nodes : Finset K} (hc : nodes.card = 295)
     (hp : ∀ x ∈ nodes, 0 < x) (f : K[X]) (hd : f.natDegree ≤ 294)
@@ -344,8 +341,7 @@ theorem projection_interpolation {nodes : Finset K} (hc : nodes.card = 295)
 
 end Sampling
 
-
-/-- Simple zeros are preserved when clearing the factors of (D.9)
+/-- Simple zeros are preserved when clearing factors
 provided those factors are units at the chosen node. -/
 theorem simple_transfer {S D A B : K[X]} {z : K}
     (hid : S * A = D * B) (ha : eval z A ≠ 0) (hb : eval z B ≠ 0)

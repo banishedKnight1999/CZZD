@@ -1,5 +1,5 @@
 import SU8.TransferK
-import SU8.Algorithm
+import SU8.LegacySelection
 
 /-! From a bounded input reply to an exact, regular, Gaussian rational
 special unitary, including an actual real-frame CSD and a physical root. -/
